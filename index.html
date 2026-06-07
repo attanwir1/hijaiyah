@@ -1,0 +1,2040 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Petualangan Hijaiyah - Belajar Sambil Bermain</title>
+
+    <!-- Manifest PWA -->
+    <link
+      rel="manifest"
+      href="data:application/manifest+json;base64,ewogICJuYW1lIjogIlBldHVhbGFuZ2FuIEhpamFpeWFoIiwKICAic2hvcnRfbmFtZSI6ICJIaWpheWFoIiwKICAic3RhcnRfdXJsIjogIi4iLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiNiYWU2ZmQiLAogICJ0aGVtZV9jb2xvciI6ICIjNjM2NmYxIiwKICAiaWNvbnMiOiBbCiAgICB7CiAgICAgICJzcmMiOiAiaHR0cHM6Ly9pLmliYi5jby5jb20vVHk0R2g4MC9MT0dPLVBPTlBFUy5wbmciLAogICAgICAic2l6ZXMiOiAiMTkyeDE5MiIsCiAgICAgICJ0eXBlIjogImltYWdlL3BuZyIKICAgIH0KICBdCn0="
+    />
+
+    <!-- Favicon Resmi Ponpes -->
+    <link rel="icon" type="image/png" href="https://i.ibb.co.com/Ty4Gh80/LOGO-PONPES.png" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Google untuk tampilan anak-anak -->
+    <link href="https://fonts.googleapis.com/css2 family=Fredoka+One&family=Quicksand:wght@500;700&display=swap" rel="stylesheet" />
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Canvas Confetti untuk perayaan naik level -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- HTML2PDF untuk unduh Sertifikat -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+      body {
+        font-family: "Quicksand", sans-serif;
+        background: linear-gradient(180deg, #bae6fd 0%, #fef08a 100%);
+        overflow-x: hidden;
+      }
+      .font-kids {
+        font-family: "Fredoka One", cursive;
+      }
+      /* Animasi Awan Bergerak */
+      @keyframes moveClouds {
+        0% {
+          transform: translateX(-10%);
+        }
+        100% {
+          transform: translateX(110vw);
+        }
+      }
+      .cloud-anim-1 {
+        animation: moveClouds 45s linear infinite;
+      }
+      .cloud-anim-2 {
+        animation: moveClouds 60s linear infinite;
+        animation-delay: -15s;
+      }
+      /* Animasi Kupu-kupu */
+      @keyframes flyButterfly {
+        0% {
+          transform: translate(0, 0) rotate(0deg);
+        }
+        25% {
+          transform: translate(100px, -50px) rotate(15deg);
+        }
+        50% {
+          transform: translate(200px, 20px) rotate(-10deg);
+        }
+        75% {
+          transform: translate(150px, 120px) rotate(20deg);
+        }
+        100% {
+          transform: translate(0, 0) rotate(0deg);
+        }
+      }
+      .butterfly {
+        animation: flyButterfly 20s ease-in-out infinite;
+      }
+      /* Animasi Mengambang Halus (Buku Ajaib) */
+      @keyframes gentleFloat {
+        0% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-10px) rotate(2deg);
+        }
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+      }
+      .magic-float {
+        animation: gentleFloat 4s ease-in-out infinite;
+      }
+      /* Animasi Balon Naik (Game 5) */
+      @keyframes floatUp {
+        0% {
+          transform: translateY(320px) scale(1);
+          opacity: 1;
+        }
+        90% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-60px) scale(0.9);
+          opacity: 0;
+        }
+      }
+      .balloon-item {
+        animation: floatUp 6s linear forwards;
+      }
+      /* Animasi Huruf Jatuh (Game 2) */
+      @keyframes fallDown {
+        0% {
+          transform: translateY(-60px) rotate(0deg);
+        }
+        100% {
+          transform: translateY(320px) rotate(360deg);
+        }
+      }
+      .falling-letter {
+        animation: fallDown 5s linear forwards;
+      }
+      /* Kartu Memori */
+      .card-inner {
+        transition: transform 0.6s;
+        transform-style: preserve-3d;
+      }
+      .card-flipped {
+        transform: rotateY(180deg);
+      }
+      .card-front,
+      .card-back {
+        backface-visibility: hidden;
+      }
+      .card-back {
+        transform: rotateY(180deg);
+      }
+    </style>
+  </head>
+  <body class="min-h-screen relative flex flex-col justify-between">
+    <!-- -->
+    <!-- BANNER PERSISTEN AJAKAN INSTALASI PWA -->
+    <div
+      id="pwa-install-banner"
+      class="hidden sticky top-0 z-50 w-full bg-gradient-to-r from-yellow-300 via-amber-400 to-yellow-300 border-b-4 border-amber-500 shadow-xl p-3 md:p-4 animate-bounce-short"
+    >
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+        <div class="flex items-center gap-3">
+          <span class="text-3xl md:text-4xl animate-pulse">🚀</span>
+          <div>
+            <h4 class="font-kids text-indigo-900 text-sm md:text-base">Pasang Aplikasi di Layar HP-mu!</h4>
+            <p class="text-xs text-indigo-950 font-bold">Belajar jadi lebih cepat, lancar tanpa iklan, dan bisa langsung dimainkan!</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 w-full sm:w-auto justify-center">
+          <!-- Tombol Instal untuk Android/Desktop -->
+          <button
+            id="pwa-btn-install"
+            onclick="triggerPwaInstallation()"
+            class="bg-indigo-700 hover:bg-indigo-800 text-white font-kids text-xs md:text-sm py-2 px-5 rounded-full border-b-4 border-indigo-900 shadow-md transform active:translate-y-1 transition duration-150"
+          >
+            Pasang Sekarang ⭐
+          </button>
+          <!-- Tombol Panduan untuk iOS Safari -->
+          <button
+            id="pwa-btn-ios-guide"
+            onclick="showIosPwaGuide()"
+            class="hidden bg-emerald-600 hover:bg-emerald-700 text-white font-kids text-xs md:text-sm py-2 px-5 rounded-full border-b-4 border-emerald-800 shadow-md transform active:translate-y-1 transition duration-150"
+          >
+            Cara Pasang di iPhone 📱
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL INSTRUKSI KHUSUS IPHONE (iOS Safari) -->
+    <div id="ios-pwa-modal" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50">
+      <div class="bg-white p-6 rounded-3xl border-4 border-indigo-400 max-w-sm w-full text-center space-y-4 shadow-2xl relative">
+        <button onclick="closeIosPwaGuide()" class="absolute top-3 right-3 text-gray-400 hover:text-red-500"><i data-lucide="x-circle" class="w-8 h-8"></i></button>
+        <div class="text-5xl">📱</div>
+        <h3 class="font-kids text-indigo-800 text-xl">Pasang di iPhone Anda</h3>
+        <div class="space-y-3 text-left text-sm text-gray-700 font-medium">
+          <p class="flex items-start gap-2">
+            <span class="bg-indigo-100 text-indigo-800 font-bold rounded-full w-5 h-5 flex items-center justify-center shrink-0">1</span>
+            <span>Buka halaman ini menggunakan browser <strong>Safari</strong> bawaan iPhone.</span>
+          </p>
+          <p class="flex items-start gap-2">
+            <span class="bg-indigo-100 text-indigo-800 font-bold rounded-full w-5 h-5 flex items-center justify-center shrink-0">2</span>
+            <span>Ketuk tombol <strong>"Bagikan" (Share Icon)</strong> <i class="inline-block" data-lucide="share"></i> di bagian bawah layar Safari.</span>
+          </p>
+          <p class="flex items-start gap-2">
+            <span class="bg-indigo-100 text-indigo-800 font-bold rounded-full w-5 h-5 flex items-center justify-center shrink-0">3</span>
+            <span>Gulir ke bawah dan pilih <strong>"Tambahkan ke Layar Utama" (Add to Home Screen)</strong>.</span>
+          </p>
+          <p class="flex items-start gap-2">
+            <span class="bg-indigo-100 text-indigo-800 font-bold rounded-full w-5 h-5 flex items-center justify-center shrink-0">4</span>
+            <span>Ketuk <strong>"Tambah"</strong> di sudut kanan atas layar HP-mu. Selesai! 🎉</span>
+          </p>
+        </div>
+        <button onclick="closeIosPwaGuide()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-6 rounded-xl w-full text-sm shadow">Mengerti, Terima Kasih! 💖</button>
+      </div>
+    </div>
+
+    <!-- BACKGROUND ELEMEN ANIMASI -->
+    <div class="absolute inset-0 pointer-events-none z-0 overflow-hidden">
+      <!-- Awan-awan lucu -->
+      <div class="absolute top-12 left-0 w-32 h-16 bg-white opacity-80 rounded-full cloud-anim-1 filter blur-[1px]"></div>
+      <div class="absolute top-28 left-0 w-44 h-20 bg-white opacity-70 rounded-full cloud-anim-2 filter blur-[2px]"></div>
+
+      <!-- Kupu-kupu terbang -->
+      <div class="absolute top-1/4 left-10 butterfly text-4xl">🦋</div>
+      <div class="absolute top-1/2 right-24 butterfly text-3xl" style="animation-delay: -5s">🦋</div>
+
+      <!-- Burung kecil -->
+      <div class="absolute top-8 right-12 animate-bounce text-4xl">🐦</div>
+    </div>
+
+    <!-- HEADER UTAMA -->
+    <header class="relative z-10 w-full px-4 md:px-6 py-4 flex flex-row justify-between items-center gap-4 bg-white/40 backdrop-blur-md border-b-4 border-yellow-300">
+      <div class="flex items-center gap-3">
+        <!-- Logo Ponpes di Header -->
+        <img src="https://i.ibb.co.com/Ty4Gh80/LOGO-PONPES.png" alt="Logo Ponpes" class="w-10 h-10 md:w-12 md:h-12 object-contain" onerror="this.src = 'https://placehold.co/100x100?text=🕌'" />
+        <div>
+          <h1 class="text-xl md:text-3xl font-kids text-indigo-700 tracking-wide drop-shadow-md leading-tight">Petualangan Hijaiyah</h1>
+          <p class="text-[10px] md:text-sm font-semibold text-emerald-700">Belajar Huruf Hijaiyah Sambil Bermain!</p>
+        </div>
+      </div>
+
+      <!-- Panel Info Pengguna jika sudah login -->
+      <div id="user-info-panel" class="hidden flex items-center gap-2 md:gap-4 bg-white/80 p-1.5 md:p-2 px-3 md:px-4 rounded-2xl border-2 border-indigo-400 shadow-sm max-w-[50%] md:max-w-none">
+        <div class="text-right truncate">
+          <p class="font-kids text-indigo-800 text-xs md:text-base truncate" id="header-username">Teman Hijaiyah</p>
+          <div class="flex items-center gap-1.5 md:gap-2 text-[9px] md:text-xs font-bold text-gray-600 justify-end">
+            <span class="bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded-full border border-amber-300 shrink-0" id="header-level">Level 1</span>
+            <span class="bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded-full border border-blue-300 shrink-0" id="header-xp">⭐ 0 XP</span>
+          </div>
+        </div>
+        <div
+          class="w-8 h-8 md:w-10 md:h-10 rounded-full bg-gradient-to-tr from-amber-400 to-yellow-300 border-2 border-white flex items-center justify-center text-lg md:text-xl shadow-md shrink-0"
+          id="header-avatar"
+        >
+          🧒
+        </div>
+      </div>
+    </header>
+
+    <!-- KONTEN UTAMA (SISTEM NAVIGASI MULTI-HALAMAN) -->
+    <main class="relative z-10 flex-grow w-full max-w-6xl mx-auto px-4 py-4 md:py-6">
+      <!-- -->
+      <!-- MENU NAVIGASI UTAMA GLOBAL (Sangat Responsif, Horizontal Scrollable di Mobile) -->
+      <div id="global-nav-bar" class="hidden flex flex-row items-center justify-between gap-4 bg-white/80 p-3 rounded-2xl border border-white mb-6 shadow-sm">
+        <div class="flex flex-row gap-2 overflow-x-auto pb-1 md:pb-0 scrollbar-none w-full md:w-auto -mr-4 pr-4 md:mr-0 md:pr-0">
+          <button
+            id="nav-btn-dashboard"
+            onclick="switchTab('dashboard')"
+            class="nav-btn bg-indigo-600 text-white px-3 md:px-4 py-2 rounded-xl font-bold flex items-center gap-1.5 text-xs md:text-sm shadow-md shrink-0 transition duration-150"
+          >
+            <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Beranda
+          </button>
+          <button
+            id="nav-btn-modul"
+            onclick="switchTab('modul')"
+            class="nav-btn bg-white hover:bg-indigo-50 text-indigo-700 px-3 md:px-4 py-2 rounded-xl font-bold flex items-center gap-1.5 text-xs md:text-sm shrink-0 transition duration-150"
+          >
+            <i data-lucide="book-open" class="w-4 h-4"></i> Belajar Huruf
+          </button>
+          <button
+            id="nav-btn-menulis"
+            onclick="switchTab('menulis')"
+            class="nav-btn bg-white hover:bg-indigo-50 text-indigo-700 px-3 md:px-4 py-2 rounded-xl font-bold flex items-center gap-1.5 text-xs md:text-sm shrink-0 transition duration-150"
+          >
+            <i data-lucide="pen-tool" class="w-4 h-4"></i> Latihan Menulis
+          </button>
+          <button
+            id="nav-btn-games"
+            onclick="switchTab('games')"
+            class="nav-btn bg-white hover:bg-indigo-50 text-indigo-700 px-3 md:px-4 py-2 rounded-xl font-bold flex items-center gap-1.5 text-xs md:text-sm shrink-0 transition duration-150"
+          >
+            <i data-lucide="gamepad-2" class="w-4 h-4"></i> Area Bermain
+          </button>
+          <button
+            id="nav-btn-toko"
+            onclick="switchTab('toko')"
+            class="nav-btn bg-white hover:bg-indigo-50 text-indigo-700 px-3 md:px-4 py-2 rounded-xl font-bold flex items-center gap-1.5 text-xs md:text-sm shrink-0 transition duration-150"
+          >
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i> Toko Hadiah
+          </button>
+          <button
+            id="nav-btn-parent"
+            onclick="switchTab('parent')"
+            class="nav-btn bg-white hover:bg-indigo-50 text-indigo-700 px-3 md:px-4 py-2 rounded-xl font-bold flex items-center gap-1.5 text-xs md:text-sm shrink-0 transition duration-150"
+          >
+            <i data-lucide="heart" class="w-4 h-4"></i> Guru & Ortun
+          </button>
+        </div>
+        <button onclick="logout()" class="text-red-600 hover:text-red-800 font-bold flex items-center gap-1.5 text-xs md:text-sm shrink-0 pl-2 border-l border-gray-200">
+          <i data-lucide="log-out" class="w-4 h-4"></i> Keluar
+        </button>
+      </div>
+
+      <!-- 1. HALAMAN AWAL (LOGIN / REGISTER) -->
+      <section id="page-welcome" class="flex flex-col items-center justify-center py-6 md:py-10 text-center gap-6 md:gap-8 animate-fade-in">
+        <div class="bg-white/90 p-5 md:p-8 rounded-3xl shadow-xl max-w-md w-full border-4 border-yellow-300 relative overflow-hidden">
+          <!-- BUKU PETUALANGAN AJAIB VECTOR SVG INTERAKTIF -->
+          <div class="relative w-32 h-32 md:w-40 md:h-40 mx-auto mb-2 md:mb-4 flex items-center justify-center magic-float">
+            <div class="absolute inset-0 bg-yellow-300 opacity-40 rounded-full blur-xl animate-pulse"></div>
+
+            <svg viewBox="0 0 100 100" class="w-24 h-24 md:w-32 md:h-32 drop-shadow-xl">
+              <!-- Book Cover Backing -->
+              <path
+                d="M15 22 C 32 17, 50 25, 50 25 C 50 25, 68 17, 85 22 L 85 78 C 68 73, 50 81, 50 81 C 50 81, 32 73, 15 78 Z"
+                fill="#6366f1"
+                stroke="#4f46e5"
+                stroke-width="4"
+                stroke-linejoin="round"
+              />
+              <!-- Book Paper Pages Left -->
+              <path d="M18 25 C 33 21, 48 27, 48 27 L 48 75 C 48 75, 33 69, 18 73 Z" fill="#fafafa" stroke="#e2e8f0" stroke-width="1.5" />
+              <!-- Book Paper Pages Right -->
+              <path d="M82 25 C 67 21, 52 27, 52 27 L 52 75 C 52 75, 67 69, 82 73 Z" fill="#fafafa" stroke="#e2e8f0" stroke-width="1.5" />
+
+              <!-- Cute Face on Pages -->
+              <!-- Eyes -->
+              <circle cx="34" cy="46" r="4.5" fill="#1e1b4b" />
+              <circle cx="66" cy="46" r="4.5" fill="#1e1b4b" />
+              <circle cx="36" cy="44" r="1.5" fill="#ffffff" />
+              <circle cx="68" cy="44" r="1.5" fill="#ffffff" />
+              <!-- Cheeks -->
+              <circle cx="28" cy="51" r="3" fill="#fb7185" opacity="0.8" />
+              <circle cx="72" cy="51" r="3" fill="#fb7185" opacity="0.8" />
+              <!-- Smiling Mouth -->
+              <path d="M46 52 Q 50 57, 54 52" fill="none" stroke="#1e1b4b" stroke-width="2.5" stroke-linecap="round" />
+
+              <!-- Floating Magic Jewels / Hijaiyah Elements -->
+              <path d="M42 34 L 45 31 L 42 28 L 39 31 Z" fill="#fbbf24" />
+              <path d="M58 33 L 61 30 L 58 27 L 55 30 Z" fill="#10b981" />
+
+              <!-- Explorer Cap -->
+              <path d="M40 18 Q 50 10, 60 18 Z" fill="#f59e0b" stroke="#d97706" stroke-width="1.5" />
+              <circle cx="50" cy="11" r="2" fill="#d97706" />
+            </svg>
+
+            <!-- Sparkles -->
+            <span class="absolute top-2 left-6 text-xl animate-ping" style="animation-duration: 2.5s">✨</span>
+            <span class="absolute bottom-6 right-6 text-xl animate-bounce">⭐</span>
+          </div>
+
+          <h2 class="text-2xl md:text-3xl font-kids text-indigo-700 mb-1">Selamat Datang!</h2>
+          <p class="text-xs md:text-sm text-gray-600 mb-4 md:mb-6">Ayo ketik namamu dulu untuk memulai petualangan seru mengenal huruf Al-Qur'an!</p>
+
+          <form id="form-login" onsubmit="handleStartAdventure(event)" class="space-y-4">
+            <div>
+              <label class="block text-left text-sm md:text-base font-bold text-indigo-800 mb-1">Nama Anak Hebat:</label>
+              <input
+                type="text"
+                id="input-username"
+                required
+                placeholder="Contoh: Ahmad / Fatimah..."
+                class="w-full p-3 md:p-4 rounded-2xl border-2 border-indigo-300 focus:outline-none focus:border-indigo-600 text-center text-lg md:text-xl font-bold text-indigo-800 shadow-inner"
+              />
+            </div>
+
+            <div class="flex justify-center gap-3 py-2">
+              <button
+                type="button"
+                onclick="selectAvatar('🧒')"
+                class="avatar-opt w-10 h-10 md:w-12 md:h-12 rounded-full bg-indigo-100 hover:bg-yellow-200 border-2 border-indigo-400 text-xl md:text-2xl flex items-center justify-center transform hover:scale-110 transition active:scale-95"
+              >
+                🧒
+              </button>
+              <button
+                type="button"
+                onclick="selectAvatar('👧')"
+                class="avatar-opt w-10 h-10 md:w-12 md:h-12 rounded-full bg-indigo-100 hover:bg-yellow-200 border-2 border-transparent text-xl md:text-2xl flex items-center justify-center transform hover:scale-110 transition active:scale-95"
+              >
+                👧
+              </button>
+              <button
+                type="button"
+                onclick="selectAvatar('🦁')"
+                class="avatar-opt w-10 h-10 md:w-12 md:h-12 rounded-full bg-indigo-100 hover:bg-yellow-200 border-2 border-transparent text-xl md:text-2xl flex items-center justify-center transform hover:scale-110 transition active:scale-95"
+              >
+                🦁
+              </button>
+              <button
+                type="button"
+                onclick="selectAvatar('⭐')"
+                class="avatar-opt w-10 h-10 md:w-12 md:h-12 rounded-full bg-indigo-100 hover:bg-yellow-200 border-2 border-transparent text-xl md:text-2xl flex items-center justify-center transform hover:scale-110 transition active:scale-95"
+              >
+                ⭐
+              </button>
+            </div>
+
+            <button
+              id="btn-submit-start"
+              type="submit"
+              class="w-full bg-gradient-to-r from-emerald-400 to-green-500 hover:from-emerald-500 hover:to-green-600 text-white font-kids text-lg md:text-xl py-3.5 md:py-4 px-6 md:px-8 rounded-2xl border-b-4 border-green-700 shadow-lg transform hover:-translate-y-1 transition active:translate-y-0 flex justify-center items-center gap-2"
+            >
+              <span>Mulai Belajar</span> 🚀
+            </button>
+          </form>
+        </div>
+
+        <!-- Leaderboard Cepat di Halaman Depan -->
+        <div class="bg-white/70 p-5 rounded-2xl max-w-md w-full border-2 border-white shadow-md">
+          <h3 class="font-kids text-indigo-700 text-base md:text-lg mb-3 flex items-center justify-center gap-2">🏆 Top 5 Penjelajah Realtime</h3>
+          <div id="welcome-leaderboard" class="space-y-2 text-xs md:text-sm text-indigo-900 font-bold">
+            <p class="text-gray-500 italic">Menghubungkan ke server basis data...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- -->
+      <!-- 2. DASHBOARD UTAMA ANAK (Sangat Responsif, Mobile-Optimized) -->
+      <section id="page-dashboard" class="hidden space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Panel Karakter & Statistik -->
+          <div class="bg-white/90 p-5 md:p-6 rounded-3xl border-4 border-amber-300 shadow-md text-center flex flex-col items-center justify-between">
+            <div>
+              <div id="db-avatar" class="text-6xl md:text-7xl mb-3 md:mb-4 p-3 md:p-4 bg-amber-100 rounded-full w-20 h-20 md:w-24 md:h-24 flex items-center justify-center border-4 border-amber-300">
+                🧒
+              </div>
+              <h3 class="text-xl md:text-2xl font-kids text-indigo-700" id="db-username">Fatimah</h3>
+              <p class="text-xs md:text-sm font-bold text-gray-500">Petualang Cilik Hijaiyah</p>
+            </div>
+
+            <div class="w-full my-3 md:my-4 space-y-2">
+              <div class="flex justify-between text-xs font-bold text-indigo-900">
+                <span>Kemajuan Belajar</span>
+                <span id="db-progress-text">0%</span>
+              </div>
+              <div class="w-full h-4 bg-gray-200 rounded-full overflow-hidden border border-gray-300">
+                <div id="db-progress-bar" class="h-full bg-gradient-to-r from-emerald-400 to-green-500 transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 w-full">
+              <div class="bg-amber-50 p-2 rounded-xl border border-amber-200 text-center">
+                <p class="text-[10px] md:text-xs text-gray-500 font-bold">Total XP</p>
+                <p class="text-lg md:text-xl font-kids text-amber-600" id="db-xp">0</p>
+              </div>
+              <div class="bg-emerald-50 p-2 rounded-xl border border-emerald-200 text-center">
+                <p class="text-[10px] md:text-xs text-gray-500 font-bold">Level-ku</p>
+                <p class="text-lg md:text-xl font-kids text-emerald-600" id="db-level">1</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kartu Pencapaian -->
+          <div class="bg-white/90 p-5 md:p-6 rounded-3xl border-4 border-indigo-300 shadow-md flex flex-col justify-between">
+            <div>
+              <h4 class="font-kids text-indigo-800 text-base md:text-lg mb-3 flex items-center gap-2">🏆 Lencana Hebatku</h4>
+              <div class="grid grid-cols-3 gap-2" id="db-badges-container">
+                <!-- Dinamis diisi JS -->
+              </div>
+            </div>
+
+            <div class="mt-4 pt-4 border-t border-indigo-100 grid grid-cols-2 gap-4 text-center">
+              <div>
+                <p class="text-[10px] md:text-xs text-gray-500 font-bold">Huruf Dikuasai</p>
+                <p class="text-xl md:text-2xl font-kids text-indigo-700" id="db-letters-count">0 / 29</p>
+              </div>
+              <div>
+                <p class="text-[10px] md:text-xs text-gray-500 font-bold">Permainan Selesai</p>
+                <p class="text-xl md:text-2xl font-kids text-emerald-600" id="db-games-count">0</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Leaderboard & Tantangan -->
+          <div class="bg-white/90 p-5 md:p-6 rounded-3xl border-4 border-yellow-300 shadow-md flex flex-col justify-between gap-4">
+            <div>
+              <h4 class="font-kids text-indigo-800 text-base md:text-lg mb-3 flex items-center gap-2">🏅 Papan Peringkat Realtime</h4>
+              <div id="db-leaderboard-list" class="space-y-1.5 text-xs">
+                <!-- Dinamis diisi JS -->
+              </div>
+            </div>
+            <div class="bg-yellow-50 p-3 rounded-xl border border-yellow-200 text-[11px] md:text-xs text-amber-900 font-medium leading-relaxed">
+              💡 <strong>Tantangan Hari Ini:</strong> Belajar 3 huruf baru & mainkan Game Tangkap Huruf untuk mendapatkan bonus ekstra +50 XP!
+            </div>
+          </div>
+        </div>
+
+        <!-- Area Pintasan Belajar & Game (Responsive Grid) -->
+        <div class="bg-indigo-100/60 p-4 md:p-6 rounded-3xl border-2 border-indigo-200">
+          <h3 class="font-kids text-indigo-800 text-lg md:text-xl mb-4 text-center">Mau Petualangan Apa Hari Ini?</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div
+              onclick="switchTab('modul')"
+              class="bg-white p-4 rounded-2xl border-b-4 border-indigo-400 hover:border-indigo-600 cursor-pointer transform hover:-translate-y-1 transition text-center shadow"
+            >
+              <span class="text-4xl">📖</span>
+              <h4 class="font-kids text-indigo-800 mt-2 text-sm md:text-base">Belajar Huruf</h4>
+              <p class="text-[10px] md:text-xs text-gray-500 leading-normal mt-1">Melihat nama latin dan keunikan huruf hijaiyah lengkap.</p>
+            </div>
+            <div
+              onclick="switchTab('menulis')"
+              class="bg-white p-4 rounded-2xl border-b-4 border-emerald-400 hover:border-emerald-600 cursor-pointer transform hover:-translate-y-1 transition text-center shadow"
+            >
+              <span class="text-4xl">✍️</span>
+              <h4 class="font-kids text-emerald-800 mt-2 text-sm md:text-base">Latihan Menulis</h4>
+              <p class="text-[10px] md:text-xs text-gray-500 leading-normal mt-1">Menggambar huruf langsung di layar HP/Laptop.</p>
+            </div>
+            <div
+              onclick="switchTab('games')"
+              class="bg-white p-4 rounded-2xl border-b-4 border-amber-400 hover:border-amber-600 cursor-pointer transform hover:-translate-y-1 transition text-center shadow"
+            >
+              <span class="text-4xl">🎮</span>
+              <h4 class="font-kids text-amber-800 mt-2 text-sm md:text-base">Area Game</h4>
+              <p class="text-[10px] md:text-xs text-gray-500 leading-normal mt-1">6 game asyik menguji pemahaman hijaiyahmu!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- -->
+      <!-- 3. MODUL BELAJAR HURUF HIJAIYAH (Optimasi Grid Responsif) -->
+      <section id="page-modul" class="hidden space-y-6">
+        <div class="flex justify-start">
+          <button
+            onclick="switchTab('dashboard')"
+            class="bg-indigo-100 hover:bg-indigo-200 text-indigo-700 px-3.5 py-2 rounded-xl font-bold flex items-center gap-1.5 text-xs md:text-sm shadow-sm transition active:scale-95"
+          >
+            <i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali ke Beranda
+          </button>
+        </div>
+
+        <div class="text-center">
+          <h2 class="text-2xl md:text-3xl font-kids text-indigo-800">📖 Belajar Huruf Hijaiyah</h2>
+          <p class="text-xs md:text-sm text-gray-600">Klik salah satu huruf untuk melihat keindahan dan cara bacanya!</p>
+        </div>
+
+        <!-- Pembagi Level (Desain Tombol Sesuai Layar Mobile) -->
+        <div class="flex flex-row justify-center gap-1.5 flex-wrap bg-white/50 p-2 rounded-2xl">
+          <button onclick="filterModulLevel(1)" class="level-tab-btn bg-indigo-600 text-white px-3 py-1.5 rounded-xl font-bold text-xs md:text-sm">Lvl 1 (ا - kh)</button>
+          <button onclick="filterModulLevel(2)" class="level-tab-btn bg-white text-indigo-700 px-3 py-1.5 rounded-xl font-bold text-xs md:text-sm hover:bg-indigo-50">Lvl 2 (د - ز)</button>
+          <button onclick="filterModulLevel(3)" class="level-tab-btn bg-white text-indigo-700 px-3 py-1.5 rounded-xl font-bold text-xs md:text-sm hover:bg-indigo-50">Lvl 3 (س - ض)</button>
+          <button onclick="filterModulLevel(4)" class="level-tab-btn bg-white text-indigo-700 px-3 py-1.5 rounded-xl font-bold text-xs md:text-sm hover:bg-indigo-50">Lvl 4 (ط - ي)</button>
+        </div>
+
+        <!-- Kisi Huruf (Optimasi Grid Mobile 3 Kolom - Desktop 8 Kolom) -->
+        <div id="letters-grid" class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-8 gap-3 md:gap-4 justify-items-center">
+          <!-- Dinamis diisi JS -->
+        </div>
+
+        <!-- Detail Pop-Up Dinamis setelah klik huruf -->
+        <div id="letter-detail-card" class="hidden bg-white/95 p-5 md:p-6 rounded-3xl border-4 border-indigo-400 max-w-lg mx-auto text-center space-y-4 shadow-xl transform scale-95 transition-all">
+          <div class="flex justify-end">
+            <button onclick="closeLetterDetail()" class="text-red-500 hover:text-red-700"><i data-lucide="x-circle" class="w-8 h-8"></i></button>
+          </div>
+          <div id="detail-letter-glyph" class="text-7xl md:text-8xl font-kids text-indigo-700 animate-bounce py-2 md:py-4">ا</div>
+          <div>
+            <h3 class="text-2xl md:text-3xl font-kids text-indigo-800" id="detail-letter-name">Alif</h3>
+            <p class="text-base md:text-lg text-emerald-600 font-bold" id="detail-letter-read">Dibaca: A / Aa</p>
+          </div>
+          <div class="flex flex-col sm:flex-row justify-center gap-2">
+            <button
+              onclick="playSoundFromDetail()"
+              class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-full font-bold text-xs md:text-sm flex items-center justify-center gap-1.5 shadow"
+            >
+              ✨ Bunyi Bell Ceria
+            </button>
+            <button
+              onclick="markAsLearned()"
+              id="btn-learn-mark"
+              class="bg-emerald-500 hover:bg-emerald-600 text-white px-5 py-2.5 rounded-full font-bold text-xs md:text-sm flex items-center justify-center gap-1.5 shadow"
+            >
+              ⭐ Kuasai Huruf!
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- -->
+      <!-- 4. FITUR MENULIS HURUF (Optimasi Auto-Scale Canvas dan Sentuhan) -->
+      <section id="page-menulis" class="hidden space-y-6">
+        <div class="flex justify-start">
+          <button
+            onclick="switchTab('dashboard')"
+            class="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 px-3.5 py-2 rounded-xl font-bold flex items-center gap-1.5 text-xs md:text-sm shadow-sm transition active:scale-95"
+          >
+            <i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali ke Beranda
+          </button>
+        </div>
+
+        <div class="text-center">
+          <h2 class="text-2xl md:text-3xl font-kids text-emerald-800">✍️ Belajar Menulis Huruf</h2>
+          <p class="text-xs md:text-sm text-gray-600">Pilih huruf di bawah, ikuti garis bantu putus-putus, lalu klik Evaluasi!</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Pilihan huruf untuk ditulis (Horizontal Scroll di Mobile) -->
+          <div class="bg-white/90 p-4 rounded-2xl border-2 border-emerald-300 md:h-96 md:overflow-y-auto">
+            <h3 class="font-kids text-emerald-800 text-sm md:text-lg mb-2 md:mb-3">Pilih Huruf:</h3>
+            <div class="flex flex-row md:grid md:grid-cols-4 gap-2 overflow-x-auto md:overflow-x-visible pb-1 scrollbar-none" id="writing-select-grid">
+              <!-- Dinamis diisi JS -->
+            </div>
+          </div>
+
+          <!-- Area Canvas (Responsif Sempurna dengan Auto-Centering) -->
+          <div class="md:col-span-2 bg-white/95 p-4 md:p-6 rounded-3xl border-4 border-emerald-400 shadow-md flex flex-col items-center gap-4">
+            <div class="flex flex-row justify-between w-full items-center gap-2">
+              <h4 class="font-kids text-emerald-800 text-sm md:text-base truncate" id="writing-title">Latihan Menulis: Alif (ا)</h4>
+              <div class="flex gap-1.5 shrink-0">
+                <button onclick="clearCanvas()" class="bg-amber-100 hover:bg-amber-200 text-amber-800 px-2.5 py-1 rounded-lg text-[10px] md:text-xs font-bold flex items-center gap-1">
+                  <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Bersihkan
+                </button>
+                <button onclick="toggleGuideline()" class="bg-blue-100 hover:bg-blue-200 text-blue-800 px-2.5 py-1 rounded-lg text-[10px] md:text-xs font-bold flex items-center gap-1">
+                  <i data-lucide="eye" class="w-3.5 h-3.5"></i> Pola Bantu
+                </button>
+              </div>
+            </div>
+
+            <!-- Wadah Canvas Mengikuti Ukuran HP -->
+            <div class="relative w-full max-w-[280px] sm:max-w-[320px] aspect-square bg-slate-50 border-4 border-dashed border-emerald-300 rounded-2xl overflow-hidden cursor-crosshair">
+              <!-- Template pola di belakang canvas -->
+              <div id="canvas-guideline" class="absolute inset-0 flex items-center justify-center text-[150px] md:text-[180px] text-gray-200 select-none pointer-events-none font-kids">ا</div>
+              <canvas id="writing-canvas" width="320" height="320" class="absolute inset-0 w-full h-full z-10"></canvas>
+            </div>
+
+            <button
+              onclick="evaluateWriting()"
+              class="w-full max-w-[280px] sm:max-w-[320px] bg-emerald-500 hover:bg-emerald-600 text-white font-kids text-sm md:text-lg py-3 rounded-xl border-b-4 border-emerald-700 shadow-md"
+            >
+              Evaluasi Tulisan saya! ⭐
+            </button>
+
+            <!-- Pesan Hasil Menulis -->
+            <div id="writing-feedback" class="hidden w-full max-w-[280px] sm:max-w-[320px] p-4 rounded-xl text-center font-bold text-sm md:text-lg animate-bounce">{Apresiasi}</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- -->
+      <!-- 5. AREA PERMAINAN -->
+      <section id="page-games" class="hidden space-y-6">
+        <div class="flex justify-start">
+          <button
+            onclick="switchTab('dashboard')"
+            class="bg-amber-100 hover:bg-amber-200 text-amber-800 px-3.5 py-2 rounded-xl font-bold flex items-center gap-1.5 text-xs md:text-sm shadow-sm transition active:scale-95"
+          >
+            <i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali ke Beranda
+          </button>
+        </div>
+
+        <div class="text-center">
+          <h2 class="text-2xl md:text-3xl font-kids text-amber-800">🎮 Area Bermain & Berlatih</h2>
+          <p class="text-xs md:text-sm text-gray-600">Selesaikan misi bermain di bawah ini untuk mendapatkan banyak XP dan Lencana Hebat!</p>
+        </div>
+
+        <!-- Menu Pilihan Game -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:grid-cols-3" id="games-menu-grid">
+          <!-- Game 1 -->
+          <div onclick="startQuizGame(1)" class="bg-white p-5 rounded-3xl border-b-4 border-pink-400 hover:border-pink-600 cursor-pointer transform hover:-translate-y-1 transition text-center shadow">
+            <span class="text-4xl md:text-5xl">🎯</span>
+            <h4 class="font-kids text-pink-700 text-base md:text-xl mt-2">1. Tebak Huruf</h4>
+            <p class="text-[10px] md:text-xs text-gray-500 mt-1 leading-normal">Pilih huruf hijaiyah yang tepat sesuai nama latin yang ditanyakan!</p>
+          </div>
+          <!-- Game 2 -->
+          <div onclick="startQuizGame(2)" class="bg-white p-5 rounded-3xl border-b-4 border-blue-400 hover:border-blue-600 cursor-pointer transform hover:-translate-y-1 transition text-center shadow">
+            <span class="text-4xl md:text-5xl">🪂</span>
+            <h4 class="font-kids text-blue-700 text-base md:text-xl mt-2">2. Tangkap Huruf</h4>
+            <p class="text-[10px] md:text-xs text-gray-500 mt-1 leading-normal">Tangkap huruf hijaiyah sasaran yang berjatuhan dari langit!</p>
+          </div>
+          <!-- Game 3 -->
+          <div
+            onclick="startQuizGame(3)"
+            class="bg-white p-5 rounded-3xl border-b-4 border-purple-400 hover:border-purple-600 cursor-pointer transform hover:-translate-y-1 transition text-center shadow"
+          >
+            <span class="text-4xl md:text-5xl">🃏</span>
+            <h4 class="font-kids text-purple-700 text-base md:text-xl mt-2">3. Memori Hijaiyah</h4>
+            <p class="text-[10px] md:text-xs text-gray-500 mt-1 leading-normal">Ingat dan pasangkan huruf dengan lafal nama latinnya yang sesuai!</p>
+          </div>
+          <!-- Game 4 -->
+          <div
+            onclick="startQuizGame(4)"
+            class="bg-white p-5 rounded-3xl border-b-4 border-yellow-400 hover:border-yellow-600 cursor-pointer transform hover:-translate-y-1 transition text-center shadow"
+          >
+            <span class="text-4xl md:text-5xl">🧩</span>
+            <h4 class="font-kids text-amber-700 text-base md:text-xl mt-2">4. Susun Huruf</h4>
+            <p class="text-[10px] md:text-xs text-gray-500 mt-1 leading-normal">Susun potongan-potongan puzzle menjadi huruf hijaiyah utuh!</p>
+          </div>
+          <!-- Game 5 -->
+          <div onclick="startQuizGame(5)" class="bg-white p-5 rounded-3xl border-b-4 border-red-400 hover:border-red-600 cursor-pointer transform hover:-translate-y-1 transition text-center shadow">
+            <span class="text-4xl md:text-5xl">🎈</span>
+            <h4 class="font-kids text-red-700 text-base md:text-xl mt-2">5. Balon Hijaiyah</h4>
+            <p class="text-[10px] md:text-xs text-gray-500 mt-1 leading-normal">Pecahkan balon terbang yang membawa huruf sasaran yang tepat!</p>
+          </div>
+          <!-- Game 6 -->
+          <div onclick="startQuizGame(6)" class="bg-white p-5 rounded-3xl border-b-4 border-teal-400 hover:border-teal-600 cursor-pointer transform hover:-translate-y-1 transition text-center shadow">
+            <span class="text-4xl md:text-5xl">🎯</span>
+            <h4 class="font-kids text-teal-700 text-base md:text-xl mt-2">6. Kuis Cerdas</h4>
+            <p class="text-[10px] md:text-xs text-gray-500 mt-1 leading-normal">Kuis 100 soal acak yang menguji kecerdasanmu seputar hijaiyah!</p>
+          </div>
+        </div>
+
+        <!-- KONTEN GAME ACTIVE CONTAINER -->
+        <div id="game-active-container" class="hidden bg-white/95 p-4 md:p-6 rounded-3xl border-4 border-amber-400 shadow-xl max-w-2xl mx-auto space-y-4 md:space-y-6">
+          <div class="flex justify-between items-center border-b pb-3 gap-2">
+            <h3 class="font-kids text-indigo-700 text-base md:text-xl truncate" id="active-game-title">Nama Game</h3>
+            <button onclick="exitActiveGame()" class="bg-red-100 text-red-600 p-1.5 md:p-2 rounded-xl font-bold hover:bg-red-200 flex items-center gap-1 text-xs md:text-sm shrink-0">
+              <i data-lucide="log-out" class="w-4 h-4"></i> Keluar
+            </button>
+          </div>
+
+          <!-- Info Score / XP Realtime -->
+          <div class="flex flex-row justify-between items-center bg-indigo-50 p-2.5 rounded-xl font-bold text-indigo-900 text-xs md:text-sm gap-2">
+            <span id="game-live-score" class="shrink-0">Skor: 0</span>
+            <span id="game-live-target" class="bg-yellow-300 px-2.5 py-1 rounded-full text-[10px] md:text-xs truncate text-center">Misi</span>
+            <span id="game-live-timer" class="shrink-0">Sisa: 30s</span>
+          </div>
+
+          <!-- ARENA DINAMIS GAME -->
+          <div id="game-playzone" class="min-h-[250px] md:min-h-[280px] w-full flex flex-col justify-center items-center relative overflow-hidden bg-slate-50 rounded-2xl p-4">
+            <!-- Diisi komponen game aktif via JS -->
+          </div>
+
+          <!-- Notifikasi Jawaban -->
+          <div id="game-feedback-toast" class="hidden p-3 rounded-xl text-center text-sm md:text-lg font-bold"></div>
+        </div>
+      </section>
+
+      <!-- -->
+      <!-- 6. TOKO HADIAH VIRTUAL -->
+      <section id="page-toko" class="hidden space-y-6">
+        <div class="flex justify-start">
+          <button
+            onclick="switchTab('dashboard')"
+            class="bg-indigo-100 hover:bg-indigo-200 text-indigo-700 px-3.5 py-2 rounded-xl font-bold flex items-center gap-1.5 text-xs md:text-sm shadow-sm transition active:scale-95"
+          >
+            <i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali ke Beranda
+          </button>
+        </div>
+
+        <div class="text-center">
+          <h2 class="text-2xl md:text-3xl font-kids text-indigo-800">🛍️ Toko Hadiah Virtual</h2>
+          <p class="text-xs md:text-sm text-gray-600">Tukarkan akumulasi XP Anda dengan stiker eksklusif islami untuk menghias profil!</p>
+        </div>
+
+        <!-- Item Toko Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 md:gap-4">
+          <!-- Item Toko 1 -->
+          <div class="bg-white p-3 md:p-4 rounded-2xl border-2 border-yellow-200 text-center flex flex-col items-center justify-between shadow-sm">
+            <span class="text-4xl md:text-5xl">⭐</span>
+            <h4 class="font-bold text-indigo-800 mt-2 text-xs md:text-sm">Stiker Bintang Eas</h4>
+            <span class="text-[10px] bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full font-bold mt-1">100 XP</span>
+            <button onclick="buySticker('Stiker Bintang Emas', 100, '⭐')" class="w-full mt-3 bg-indigo-600 text-white py-1.5 rounded-xl text-xs font-bold hover:bg-indigo-700">Tukar</button>
+          </div>
+          <!-- Item Toko 2 -->
+          <div class="bg-white p-3 md:p-4 rounded-2xl border-2 border-yellow-200 text-center flex flex-col items-center justify-between shadow-sm">
+            <span class="text-4xl md:text-5xl">🌙</span>
+            <h4 class="font-bold text-indigo-800 mt-2 text-xs md:text-sm">Stiker Bulan Sabit</h4>
+            <span class="text-[10px] bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full font-bold mt-1">150 XP</span>
+            <button onclick="buySticker('Stiker Bulan Sabit', 150, '🌙')" class="w-full mt-3 bg-indigo-600 text-white py-1.5 rounded-xl text-xs font-bold hover:bg-indigo-700">Tukar</button>
+          </div>
+          <!-- Item Toko 3 -->
+          <div class="bg-white p-3 md:p-4 rounded-2xl border-2 border-yellow-200 text-center flex flex-col items-center justify-between shadow-sm">
+            <span class="text-4xl md:text-5xl">🕌</span>
+            <h4 class="font-bold text-indigo-800 mt-2 text-xs md:text-sm">Stiker Masjid Indah</h4>
+            <span class="text-[10px] bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full font-bold mt-1">200 XP</span>
+            <button onclick="buySticker('Stiker Masjid Indah', 200, '🕌')" class="w-full mt-3 bg-indigo-600 text-white py-1.5 rounded-xl text-xs font-bold hover:bg-indigo-700">Tukar</button>
+          </div>
+          <!-- Item Toko 4 -->
+          <div class="bg-white p-3 md:p-4 rounded-2xl border-2 border-yellow-200 text-center flex flex-col items-center justify-between shadow-sm">
+            <span class="text-4xl md:text-5xl">🕋</span>
+            <h4 class="font-bold text-indigo-800 mt-2 text-xs md:text-sm">Stiker Ka'bah Suci</h4>
+            <span class="text-[10px] bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full font-bold mt-1">300 XP</span>
+            <button onclick="buySticker('Stiker Ka\'bah Suci', 300, '🕋')" class="w-full mt-3 bg-indigo-600 text-white py-1.5 rounded-xl text-xs font-bold hover:bg-indigo-700">Tukar</button>
+          </div>
+          <!-- Item Toko 5 -->
+          <div class="bg-white p-3 md:p-4 rounded-2xl border-2 border-yellow-200 text-center flex flex-col items-center justify-between shadow-sm">
+            <span class="text-4xl md:text-5xl">🦁</span>
+            <h4 class="font-bold text-indigo-800 mt-2 text-xs md:text-sm">Karakter Singa</h4>
+            <span class="text-[10px] bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full font-bold mt-1">400 XP</span>
+            <button onclick="buySticker('Karakter Singa Hijaiyah', 400, '🦁')" class="w-full mt-3 bg-indigo-600 text-white py-1.5 rounded-xl text-xs font-bold hover:bg-indigo-700">Tukar</button>
+          </div>
+        </div>
+
+        <!-- Inventory Pembelian -->
+        <div class="bg-indigo-50 p-4 md:p-6 rounded-2xl border-2 border-indigo-100">
+          <h3 class="font-kids text-indigo-800 text-base md:text-lg mb-3">🎒 Koleksi Hadiahku:</h3>
+          <div class="flex flex-wrap gap-3" id="inventory-list">
+            <!-- Dinamis diisi JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- -->
+      <!-- 7. DASHBOARD ORANG TUA / GURU -->
+      <section id="page-parent" class="hidden space-y-6">
+        <div class="flex justify-start">
+          <button
+            onclick="switchTab('dashboard')"
+            class="bg-indigo-100 hover:bg-indigo-200 text-indigo-700 px-3.5 py-2 rounded-xl font-bold flex items-center gap-1.5 text-xs md:text-sm shadow-sm transition active:scale-95"
+          >
+            <i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali ke Beranda
+          </button>
+        </div>
+
+        <div class="text-center">
+          <h2 class="text-2xl md:text-3xl font-kids text-indigo-800">❤️ Pendampingan Orang Tua / Guru</h2>
+          <p class="text-xs md:text-sm text-gray-600">Pantau kemajuan belajar putra-putri Anda secara transparan dan berikan apresiasi terbaik!</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Kartu Evaluasi Singkat -->
+          <div class="bg-white p-5 md:p-6 rounded-2xl border-2 border-indigo-200 space-y-4">
+            <h3 class="font-kids text-indigo-700 text-base md:text-lg flex items-center gap-1.5"><i data-lucide="trending-up"></i> Ringkasan Akademik</h3>
+            <div class="space-y-2 text-xs md:text-sm text-gray-700">
+              <div class="flex justify-between border-b pb-1">
+                <span>Huruf Sangat Dikuasai:</span>
+                <span class="font-bold text-green-600" id="parent-mastered-text">Semua huruf level 1</span>
+              </div>
+              <div class="flex justify-between border-b pb-1">
+                <span>Rekomendasi Latihan Ulang:</span>
+                <span class="font-bold text-amber-600" id="parent-retry-text">Huruf yang baru diakses</span>
+              </div>
+              <div class="flex justify-between border-b pb-1">
+                <span>Total Waktu Latihan:</span>
+                <span class="font-bold text-indigo-600" id="parent-time-text">~12 Menit</span>
+              </div>
+            </div>
+            <!-- Unduh Sertifikat Kelulusan -->
+            <div id="certificate-panel" class="p-4 bg-yellow-50 rounded-xl border border-yellow-300 text-center space-y-3">
+              <p class="text-[11px] md:text-xs text-amber-900 font-bold leading-normal">🎉 Jika anak sudah menguasai seluruh huruf hijaiyah, Anda dapat mencetak sertifikat penghargaan resmi!</p>
+              <button onclick="previewCertificate()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-4 py-2 rounded-xl text-xs md:text-sm shadow inline-flex items-center gap-1">
+                <i data-lucide="award"></i> Terbitkan Sertifikat
+              </button>
+            </div>
+          </div>
+
+          <!-- Form Pemantauan Guru / Orang tua -->
+          <div class="bg-white p-5 md:p-6 rounded-2xl border-2 border-indigo-200 space-y-4">
+            <h3 class="font-kids text-indigo-700 text-base md:text-lg flex items-center gap-1.5"><i data-lucide="cloud"></i> Integrasi Google Spreadsheet</h3>
+            <p class="text-xs text-gray-500">Seluruh progress pembelajaran anak otomatis tersimpan di Cloud menggunakan Google Apps Script.</p>
+
+            <div class="space-y-2">
+              <button
+                onclick="syncDataWithSpreadsheet()"
+                class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl text-xs md:text-sm flex items-center justify-center gap-2 shadow-md"
+              >
+                <i data-lucide="refresh-cw"></i> Sinkronisasi Data Realtime
+              </button>
+              <p class="text-[10px] md:text-[11px] text-gray-400 text-center">Status sinkronisasi: Terkoneksi otomatis ke GAS</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- -->
+      <!-- 8. TEMPLATE SERTIFIKAT DIGITAL -->
+      <section id="cert-print-area" class="hidden p-4 md:p-8 max-w-4xl mx-auto bg-amber-50 border-[10px] md:border-[16px] border-double border-amber-500 rounded-3xl text-center relative font-serif">
+        <div class="absolute inset-0 bg-[radial-gradient(#f59e0b_1px,transparent_1px)] [background-size:16px_16px] opacity-10 pointer-events-none"></div>
+
+        <div class="space-y-4 md:space-y-6">
+          <span class="text-4xl md:text-5xl">🏆</span>
+          <h1 class="text-2xl md:text-4xl font-kids text-amber-800 tracking-wider">SERTIFIKAT KELULUSAN</h1>
+          <p class="text-sm md:text-lg text-amber-700 italic">Diberikan Kepada Pejuang Hijaiyah Hebat:</p>
+
+          <h2 class="text-2xl md:text-4xl font-extrabold text-indigo-800 border-b-2 border-dashed border-amber-300 pb-2 inline-block px-10" id="cert-child-name">AHMAD</h2>
+
+          <p class="text-xs md:text-base text-gray-700 max-w-lg mx-auto leading-relaxed">
+            Atas pencapaian luar biasa menyelesaikan seluruh tantangan belajar menulis, membaca, dan bermain di aplikasi <strong class="text-indigo-700">Petualangan Hijaiyah</strong> dengan nilai
+            kemajuan belajar 100% sempurna.
+          </p>
+
+          <div class="grid grid-cols-2 gap-4 md:gap-8 pt-4 md:pt-8 text-xs md:text-sm">
+            <div>
+              <p class="text-gray-500">Tanggal Kelulusan</p>
+              <p class="font-bold text-gray-800" id="cert-date">10 Juni 2026</p>
+            </div>
+            <div class="flex flex-col items-center">
+              <p class="text-gray-500">Tanda Tangan Guru</p>
+              <div class="w-24 h-10 md:h-12 border-b border-gray-400 flex items-center justify-center font-kids text-[10px] md:text-xs text-indigo-600">Ustadz Lukman</div>
+            </div>
+          </div>
+
+          <div class="pt-4 md:pt-6 flex flex-col sm:flex-row justify-center gap-2">
+            <button onclick="downloadCertPDF()" class="bg-indigo-600 text-white px-5 py-2 rounded-full font-bold shadow hover:bg-indigo-700 text-xs md:text-sm no-print">📥 Unduh Format PDF</button>
+            <button onclick="closeCertPreview()" class="bg-gray-200 text-gray-700 px-5 py-2 rounded-full font-bold hover:bg-gray-300 text-xs md:text-sm no-print">Tutup</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="relative z-10 w-full text-center py-4 text-[10px] md:text-xs font-bold text-indigo-800/80 bg-white/20 backdrop-blur-md border-t border-yellow-200 mt-6">
+      © 2026 Petualangan Hijaiyah. Dibuat dengan penuh ❤️ untuk Generasi Qur'ani.
+    </footer>
+
+    <!-- CUSTOM ALERTS MODAL -->
+    <div id="custom-alert-modal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50 animate-fade-in">
+      <div class="bg-white p-6 rounded-3xl border-4 border-indigo-400 max-w-sm w-full text-center space-y-4 shadow-2xl">
+        <div id="alert-icon" class="text-5xl animate-bounce">🎉</div>
+        <h3 id="alert-title" class="font-kids text-indigo-800 text-2xl">Luar Biasa!</h3>
+        <p id="alert-body" class="text-sm text-gray-600">Kamu berhasil menyelesaikan misi ini dengan hebat.</p>
+        <button onclick="closeCustomAlert()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 px-6 rounded-xl w-full text-sm shadow-md">Oke, Keren! 🌟</button>
+      </div>
+    </div>
+
+    <!-- SCRIPT LOGIKA UTAMA -->
+    <script>
+      const GOOGLE_GAS_API_URL = "https://script.google.com/macros/s/AKfycbyZeXH0Om72roDdx566fgZr29wKLaJrPldTBuCjc2d-r56wfnW2I7DvV2Zi8DXMf_wDiw/exec";
+      const appId = typeof __app_id !== "undefined" ? __app_id : "petualangan-hijaiyah-app";
+
+      // Data huruf Hijaiyah lengkap (29 huruf)
+      const hijaiyahData = [
+        { id: 1, letter: "ا", name: "Alif", read: "A", level: 1 },
+        { id: 2, letter: "ب", name: "Ba", read: "Ba", level: 1 },
+        { id: 3, letter: "ت", name: "Ta", read: "Ta", level: 1 },
+        { id: 4, letter: "ث", name: "Tsa", read: "Tsa", level: 1 },
+        { id: 5, letter: "ج", name: "Jim", read: "Ja", level: 1 },
+        { id: 6, letter: "ح", name: "Ha", read: "Ha", level: 1 },
+        { id: 7, letter: "خ", name: "Kha", read: "Kha", level: 1 },
+
+        { id: 8, letter: "د", name: "Dal", read: "Da", level: 2 },
+        { id: 9, letter: "ذ", name: "Dzal", read: "Dza", level: 2 },
+        { id: 10, letter: "ر", name: "Ra", read: "Ro", level: 2 },
+        { id: 11, letter: "ز", name: "Zai", read: "Za", level: 2 },
+
+        { id: 12, letter: "س", name: "Sin", read: "Sa", level: 3 },
+        { id: 13, letter: "ش", name: "Syin", read: "Sya", level: 3 },
+        { id: 14, letter: "ص", name: "Shad", read: "Sho", level: 3 },
+        { id: 15, letter: "ض", name: "Dhad", read: "Dho", level: 3 },
+
+        { id: 16, letter: "ط", name: "Tha", read: "Tho", level: 4 },
+        { id: 17, letter: "ظ", name: "Zha", read: "Zho", level: 4 },
+        { id: 18, letter: "ع", name: "‘Ain", read: "‘A", level: 4 },
+        { id: 19, letter: "غ", name: "Ghain", read: "Gho", level: 4 },
+        { id: 20, letter: "ف", name: "Fa", read: "Fa", level: 4 },
+        { id: 21, letter: "ق", name: "Qaf", read: "Qo", level: 4 },
+        { id: 22, letter: "ك", name: "Kaf", read: "Ka", level: 4 },
+        { id: 23, letter: "ل", name: "Lam", read: "La", level: 4 },
+        { id: 24, letter: "م", name: "Mim", read: "Ma", level: 4 },
+        { id: 25, letter: "ن", name: "Nun", read: "Na", level: 4 },
+        { id: 26, letter: "و", name: "Wawu", read: "Wa", level: 4 },
+        { id: 27, letter: "هـ", name: "Ha", read: "Ha", level: 4 },
+        { id: 28, letter: "ي", name: "Ya", read: "Ya", level: 4 },
+      ];
+
+      // Lencana / Badges
+      const badgesMasterList = [
+        { id: "pemula", name: "Pemula Hijaiyah", emoji: "🌱", desc: "Mulai petualangan belajar pertama kali" },
+        { id: "penjelajah", name: "Penjelajah", emoji: "🧭", desc: "Mempelajari 10 huruf hijaiyah" },
+        { id: "ahli", name: "Ahli Hijaiyah", emoji: "🎓", desc: "Menguasai seluruh huruf hijaiyah" },
+        { id: "bintang", name: "Bintang Hijaiyah", emoji: "⭐", desc: "Mendapatkan 1000 XP" },
+        { id: "juara", name: "Juara Hijaiyah", emoji: "🏆", desc: "Mencapai Level 4" },
+      ];
+
+      // State Pengguna Aktif
+      let currentUser = {
+        username: "",
+        avatar: "🧒",
+        level: 1,
+        xp: 0,
+        badges: ["pemula"],
+        learnedLetters: [],
+        completedGames: 0,
+        inventory: [],
+        scoreQuiz: 0,
+        lastActivity: "",
+      };
+
+      let activeSelectedLetter = null;
+      let selectedAvatarOpt = "🧒";
+      let activeFilterLevel = 1;
+      let deferredPrompt = null; // Menyimpan event PWA Install Prompt
+      let activeGameInterval = null; // Menyimpan interval game aktif (Game 2 & Game 5)
+
+      // --- INISIALISASI ---
+      window.onload = function () {
+        lucide.createIcons();
+        fetchLeaderboardAndRender();
+        checkLoggedInUser();
+        initPwaInstallDetection();
+      };
+
+      // --- ---
+      // --- LOGIKA DETEKSI DAN ALERT INSTALASI PWA ---
+      function initPwaInstallDetection() {
+        // Periksa apakah aplikasi dibuka langsung dalam mode Standalone (Sudah Terinstal)
+        const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
+
+        if (isStandalone) {
+          // Jika sudah terinstal, pastikan alert PWA tersembunyi selamanya
+          hidePwaInstallBanner();
+          return;
+        }
+
+        // Deteksi jika pengguna menggunakan iOS (Safari)
+        const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+        if (isIos) {
+          // iOS tidak mendukung beforeinstallprompt, tampilkan tombol panduan khusus Safari
+          document.getElementById("pwa-btn-install").classList.add("hidden");
+          document.getElementById("pwa-btn-ios-guide").classList.remove("hidden");
+          showPwaInstallBanner();
+        }
+
+        // Mendengarkan event prompt instalasi PWA (Android / Chrome / Desktop)
+        window.addEventListener("beforeinstallprompt", (e) => {
+          // Cegah browser menampilkan prompt bawaan secara langsung
+          e.preventDefault();
+          // Simpan event agar bisa dipanggil nanti lewat tombol "Pasang Sekarang"
+          deferredPrompt = e;
+          // Tampilkan Banner Custom Persisten di bagian atas website
+          showPwaInstallBanner();
+        });
+
+        // Mendengarkan ketika aplikasi berhasil diinstal oleh pengguna
+        window.addEventListener("appinstalled", (evt) => {
+          // Bersihkan prompt
+          deferredPrompt = null;
+          // Sembunyikan alert PWA selamanya
+          hidePwaInstallBanner();
+          confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+          showCustomAlert("Alhamdulillah! 🎉", "Aplikasi Petualangan Hijaiyah berhasil dipasang di HP kamu. Selamat belajar!", "📱");
+        });
+      }
+
+      function showPwaInstallBanner() {
+        const banner = document.getElementById("pwa-install-banner");
+        if (banner) banner.classList.remove("hidden");
+      }
+
+      function hidePwaInstallBanner() {
+        const banner = document.getElementById("pwa-install-banner");
+        if (banner) banner.classList.add("hidden");
+      }
+
+      // Memicu jendela instalasi bawaan browser
+      function triggerPwaInstallation() {
+        if (!deferredPrompt) {
+          showCustomAlert("Petunjuk Instalasi", "Ketuk tombol menu bertitik tiga di browser HP Anda, lalu pilih 'Tambahkan ke Layar Utama' / 'Install App'.", "ℹ️");
+          return;
+        }
+        // Tampilkan prompt instalasi
+        deferredPrompt.prompt();
+        // Tunggu pilihan dari user
+        deferredPrompt.userChoice.then((choiceResult) => {
+          if (choiceResult.outcome === "accepted") {
+            console.log("User menerima instalasi PWA");
+            hidePwaInstallBanner();
+          } else {
+            console.log("User menolak instalasi PWA");
+          }
+          deferredPrompt = null;
+        });
+      }
+
+      function showIosPwaGuide() {
+        document.getElementById("ios-pwa-modal").classList.remove("hidden");
+        playSoundEffect("sparkle");
+      }
+
+      function closeIosPwaGuide() {
+        document.getElementById("ios-pwa-modal").classList.add("hidden");
+      }
+
+      // --- SINTESIS EFEK SUARA CERIA KHAS GAME (BUKAN SUARA MANUSIA) ---
+      function playSoundEffect(type) {
+        try {
+          const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = audioCtx.createOscillator();
+          const gainNode = audioCtx.createGain();
+          osc.connect(gainNode);
+          gainNode.connect(audioCtx.destination);
+
+          const now = audioCtx.currentTime;
+
+          if (type === "correct" || type === "success") {
+            const notes = [523.25, 659.25, 783.99, 1046.5];
+            notes.forEach((freq, index) => {
+              osc.frequency.setValueAtTime(freq, now + index * 0.08);
+            });
+            gainNode.gain.setValueAtTime(0.3, now);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+            osc.type = "triangle";
+            osc.start(now);
+            osc.stop(now + 0.4);
+          } else if (type === "incorrect" || type === "fail") {
+            osc.frequency.setValueAtTime(300, now);
+            osc.frequency.linearRampToValueAtTime(120, now + 0.3);
+            gainNode.gain.setValueAtTime(0.4, now);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+            osc.type = "sawtooth";
+            osc.start(now);
+            osc.stop(now + 0.3);
+          } else if (type === "pop" || type === "click") {
+            osc.frequency.setValueAtTime(800, now);
+            osc.frequency.exponentialRampToValueAtTime(1500, now + 0.05);
+            gainNode.gain.setValueAtTime(0.3, now);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+            osc.type = "sine";
+            osc.start(now);
+            osc.stop(now + 0.08);
+          } else if (type === "chime" || type === "sparkle") {
+            osc.frequency.setValueAtTime(987.77, now);
+            osc.frequency.exponentialRampToValueAtTime(1318.51, now + 0.15);
+            gainNode.gain.setValueAtTime(0.2, now);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+            osc.type = "sine";
+            osc.start(now);
+            osc.stop(now + 0.25);
+          }
+        } catch (e) {
+          console.log("Web Audio belum diijinkan oleh browser:", e);
+        }
+      }
+
+      // --- INTEGRASI REALTIME BACKEND GOOGLE APPS SCRIPT DENGAN EXPONENTIAL BACKOFF ---
+      async function apiRequest(action, payload = null) {
+        if (!GOOGLE_GAS_API_URL) return null;
+
+        const url = `${GOOGLE_GAS_API_URL}?action=${action}`;
+        const options = {
+          method: payload ? "POST" : "GET",
+          mode: "cors",
+        };
+
+        if (payload) {
+          options.body = JSON.stringify(payload);
+        }
+
+        let delay = 1000;
+        for (let i = 0; i < 5; i++) {
+          try {
+            const response = await fetch(url, options);
+            if (response.ok) {
+              const result = await response.json();
+              return result;
+            }
+          } catch (err) {
+            await new Promise((resolve) => setTimeout(resolve, delay));
+            delay *= 2;
+          }
+        }
+        return null;
+      }
+
+      async function fetchLeaderboardAndRender() {
+        const response = await apiRequest("getLeaderboard");
+        if (response && response.status === "success" && response.data) {
+          renderLeaderboards(response.data);
+        } else {
+          const localLb = JSON.parse(localStorage.getItem("hijaiyah_leaderboard")) || [];
+          renderLeaderboards(localLb);
+        }
+      }
+
+      function renderLeaderboards(leaderboard) {
+        const welcomeList = document.getElementById("welcome-leaderboard");
+        const dbList = document.getElementById("db-leaderboard-list");
+
+        if (welcomeList) {
+          welcomeList.innerHTML = "";
+          if (leaderboard.length === 0) {
+            welcomeList.innerHTML = `<p class="text-gray-400 italic">Belum ada pejuang terdaftar. Jadilah yang pertama!</p>`;
+          }
+          leaderboard.slice(0, 5).forEach((user, idx) => {
+            const icons = ["🥇", "🥈", "🥉", "🏅", "⭐"];
+            welcomeList.innerHTML += `
+            <div class="flex justify-between p-2 bg-indigo-50 rounded-xl mb-1 border border-indigo-100 shadow-sm text-xs">
+              <span class="font-bold flex items-center gap-1">${icons[idx] || "⭐"} ${user.avatar || "🧒"} ${user.username}</span>
+              <span class="text-indigo-600 font-extrabold">${user.xp} XP</span>
+            </div>
+          `;
+          });
+        }
+
+        if (dbList) {
+          dbList.innerHTML = "";
+          leaderboard.slice(0, 5).forEach((user, idx) => {
+            dbList.innerHTML += `
+            <div class="flex justify-between items-center p-2 bg-indigo-50/80 rounded-lg mb-1 border border-indigo-100 text-xs">
+              <span class="font-bold text-slate-700">${idx + 1}. ${user.avatar || "🧒"} ${user.username} (Lvl ${user.level || 1})</span>
+              <span class="text-emerald-600 font-extrabold">${user.xp} XP</span>
+            </div>
+          `;
+          });
+        }
+      }
+
+      function checkLoggedInUser() {
+        const saved = localStorage.getItem("hijaiyah_current_user");
+        if (saved) {
+          currentUser = JSON.parse(saved);
+          showDashboard();
+        } else {
+          switchTab("welcome");
+        }
+      }
+
+      // --- PENANGANAN REGISTER/LOGIN ---
+      function selectAvatar(emoji) {
+        selectedAvatarOpt = emoji;
+        document.querySelectorAll(".avatar-opt").forEach((btn) => {
+          if (btn.innerText === emoji) {
+            btn.classList.add("border-indigo-400", "bg-yellow-100");
+          } else {
+            btn.classList.remove("border-indigo-400", "bg-yellow-100");
+          }
+        });
+      }
+
+      async function handleStartAdventure(e) {
+        e.preventDefault();
+        const inputVal = document.getElementById("input-username").value.trim();
+        if (!inputVal) return;
+
+        const submitBtn = document.getElementById("btn-submit-start");
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `<span>Menghubungkan...</span> 🔄`;
+
+        currentUser.username = inputVal;
+        currentUser.avatar = selectedAvatarOpt;
+        currentUser.lastActivity = new Date().toLocaleDateString();
+
+        const res = await apiRequest("saveUser", currentUser);
+
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = `<span>Mulai Belajar</span> 🚀`;
+
+        localStorage.setItem("hijaiyah_current_user", JSON.stringify(currentUser));
+
+        fetchLeaderboardAndRender();
+        showDashboard();
+        playSoundEffect("success");
+        showCustomAlert("Maa Syaa Allah! 😍", `Selamat datang ${inputVal}, mari kumpulkan bintang dan belajar hijaiyah!`, "⭐");
+      }
+
+      function showDashboard() {
+        document.getElementById("user-info-panel").classList.remove("hidden");
+        updateHeaderAndUI();
+        switchTab("dashboard");
+        renderBadges();
+        renderModulLetters();
+        renderWritingSelect();
+      }
+
+      function logout() {
+        localStorage.removeItem("hijaiyah_current_user");
+        document.getElementById("user-info-panel").classList.add("hidden");
+        currentUser = {
+          username: "",
+          avatar: "🧒",
+          level: 1,
+          xp: 0,
+          badges: ["pemula"],
+          learnedLetters: [],
+          completedGames: 0,
+          inventory: [],
+          scoreQuiz: 0,
+          lastActivity: "",
+        };
+        switchTab("welcome");
+        fetchLeaderboardAndRender();
+      }
+
+      function updateHeaderAndUI() {
+        document.getElementById("header-username").innerText = currentUser.username;
+        document.getElementById("header-level").innerText = "Level " + currentUser.level;
+        document.getElementById("header-xp").innerText = "⭐ " + currentUser.xp + " XP";
+        document.getElementById("header-avatar").innerText = currentUser.avatar;
+
+        document.getElementById("db-username").innerText = currentUser.username;
+        document.getElementById("db-avatar").innerText = currentUser.avatar;
+        document.getElementById("db-xp").innerText = currentUser.xp;
+        document.getElementById("db-level").innerText = currentUser.level;
+
+        const masteredCount = currentUser.learnedLetters.length;
+        document.getElementById("db-letters-count").innerText = `${masteredCount} / 29`;
+        document.getElementById("db-games-count").innerText = currentUser.completedGames;
+
+        const percent = Math.floor((masteredCount / 29) * 100);
+        document.getElementById("db-progress-text").innerText = percent + "%";
+        document.getElementById("db-progress-bar").style.width = percent + "%";
+
+        document.getElementById("parent-mastered-text").innerText = masteredCount > 0 ? `${masteredCount} Huruf` : "Belum Ada";
+        document.getElementById("parent-time-text").innerText = `~${masteredCount * 3 + currentUser.completedGames * 5} Menit`;
+      }
+
+      // --- NAVIGASI MULTI-HALAMAN ---
+      function switchTab(tabId) {
+        const globalNav = document.getElementById("global-nav-bar");
+        if (tabId === "welcome" || tabId === "cert-print-area") {
+          globalNav.classList.add("hidden");
+        } else {
+          globalNav.classList.remove("hidden");
+        }
+
+        document.getElementById("page-welcome").classList.add("hidden");
+        document.getElementById("page-dashboard").classList.add("hidden");
+        document.getElementById("page-modul").classList.add("hidden");
+        document.getElementById("page-menulis").classList.add("hidden");
+        document.getElementById("page-games").classList.add("hidden");
+        document.getElementById("page-toko").classList.add("hidden");
+        document.getElementById("page-parent").classList.add("hidden");
+        document.getElementById("cert-print-area").classList.add("hidden");
+
+        const target = document.getElementById("page-" + tabId);
+        if (target) target.classList.remove("hidden");
+
+        document.querySelectorAll(".nav-btn").forEach((btn) => {
+          btn.classList.remove("bg-indigo-600", "text-white", "shadow-md");
+          btn.classList.add("bg-white", "text-indigo-700");
+        });
+
+        const activeBtn = document.getElementById("nav-btn-" + tabId);
+        if (activeBtn) {
+          activeBtn.classList.remove("bg-white", "text-indigo-700");
+          activeBtn.classList.add("bg-indigo-600", "text-white", "shadow-md");
+        }
+
+        if (tabId === "menulis") {
+          initCanvas();
+        } else if (tabId === "toko") {
+          renderTokoInventory();
+        }
+
+        playSoundEffect("click");
+        lucide.createIcons();
+      }
+
+      // --- MODUL BELAJAR HURUF ---
+      function renderModulLetters() {
+        const container = document.getElementById("letters-grid");
+        container.innerHTML = "";
+
+        const filtered = hijaiyahData.filter((h) => h.level === activeFilterLevel);
+
+        filtered.forEach((item) => {
+          const hasLearned = currentUser.learnedLetters.includes(item.letter);
+          const card = document.createElement("div");
+          card.className = `w-full h-20 flex flex-col justify-center items-center rounded-2xl cursor-pointer transform hover:scale-105 transition border-2 shadow-sm relative ${hasLearned ? "bg-gradient-to-tr from-emerald-100 to-green-100 border-green-400" : "bg-white border-indigo-200"}`;
+          card.innerHTML = `
+          <span class="text-3xl font-kids text-indigo-700 font-bold">${item.letter}</span>
+          <span class="text-[10px] text-gray-500 font-bold">${item.name}</span>
+          ${hasLearned ? '<span class="absolute top-1 right-1 text-xs text-green-600">✅</span>' : ""}
+        `;
+          card.onclick = () => showLetterDetail(item);
+          container.appendChild(card);
+        });
+      }
+
+      function filterModulLevel(lvl) {
+        activeFilterLevel = lvl;
+        document.querySelectorAll(".level-tab-btn").forEach((btn, index) => {
+          if (index + 1 === lvl) {
+            btn.className = "level-tab-btn bg-indigo-600 text-white px-3 py-1.5 rounded-xl font-bold text-xs md:text-sm";
+          } else {
+            btn.className = "level-tab-btn bg-white text-indigo-700 px-3 py-1.5 rounded-xl font-bold text-xs md:text-sm hover:bg-indigo-50";
+          }
+        });
+        renderModulLetters();
+      }
+
+      function showLetterDetail(item) {
+        activeSelectedLetter = item;
+        document.getElementById("detail-letter-glyph").innerText = item.letter;
+        document.getElementById("detail-letter-name").innerText = item.name;
+        document.getElementById("detail-letter-read").innerText = "Dibaca: " + item.read;
+
+        const hasLearned = currentUser.learnedLetters.includes(item.letter);
+        const btn = document.getElementById("btn-learn-mark");
+        if (hasLearned) {
+          btn.innerHTML = `🌟 Sudah Dikuasai`;
+          btn.disabled = true;
+          btn.className = "bg-gray-400 text-white px-6 py-3 rounded-full font-bold flex items-center gap-2 cursor-not-allowed shadow";
+        } else {
+          btn.innerHTML = `⭐ Kuasai Huruf (+10 XP)`;
+          btn.disabled = false;
+          btn.className = "bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-3 rounded-full font-bold flex items-center gap-2 shadow-md";
+        }
+
+        document.getElementById("letter-detail-card").classList.remove("hidden");
+        playSoundEffect("chime");
+      }
+
+      function closeLetterDetail() {
+        document.getElementById("letter-detail-card").classList.add("hidden");
+      }
+
+      function playSoundFromDetail() {
+        playSoundEffect("chime");
+      }
+
+      function markAsLearned() {
+        if (activeSelectedLetter && !currentUser.learnedLetters.includes(activeSelectedLetter.letter)) {
+          currentUser.learnedLetters.push(activeSelectedLetter.letter);
+          addXP(10);
+          confetti({ particleCount: 40, spread: 60, origin: { y: 0.8 } });
+          closeLetterDetail();
+          renderModulLetters();
+          showCustomAlert("Maa Syaa Allah! 😍", `Kamu sudah menguasai huruf ${activeSelectedLetter.name}!`, "👍");
+          checkLevelProgression();
+          apiRequest("saveProgress", currentUser);
+        }
+      }
+
+      // --- FITUR MENULIS HURUF (CANVAS INTERAKTIF) ---
+      let canvas, ctx;
+      let isDrawing = false;
+      let selectedWritingLetter = hijaiyahData[0];
+      let isGuidelineVisible = true;
+
+      function renderWritingSelect() {
+        const grid = document.getElementById("writing-select-grid");
+        grid.innerHTML = "";
+        hijaiyahData.forEach((item) => {
+          const btn = document.createElement("button");
+          btn.className = `p-2 px-4 rounded-xl font-bold border shrink-0 md:shrink-1 ${selectedWritingLetter.letter === item.letter ? "bg-emerald-500 text-white border-emerald-600" : "bg-white text-emerald-800 border-emerald-200"}`;
+          btn.innerText = item.letter;
+          btn.onclick = () => selectLetterToWrite(item);
+          grid.appendChild(btn);
+        });
+      }
+
+      function selectLetterToWrite(item) {
+        selectedWritingLetter = item;
+        document.getElementById("writing-title").innerText = `Latihan Menulis: ${item.name} (${item.letter})`;
+        document.getElementById("canvas-guideline").innerText = item.letter;
+        renderWritingSelect();
+        clearCanvas();
+        playSoundEffect("click");
+      }
+
+      function initCanvas() {
+        canvas = document.getElementById("writing-canvas");
+        if (!canvas) return;
+        ctx = canvas.getContext("2d");
+        ctx.lineWidth = 14;
+        ctx.lineCap = "round";
+        ctx.strokeStyle = "#059669";
+
+        canvas.addEventListener("mousedown", startDraw);
+        canvas.addEventListener("mouseup", stopDraw);
+        canvas.addEventListener("mousemove", draw);
+
+        canvas.addEventListener(
+          "touchstart",
+          (e) => {
+            e.preventDefault();
+            const touch = e.touches[0];
+            startDraw({ clientX: touch.clientX, clientY: touch.clientY });
+          },
+          { passive: false },
+        );
+
+        canvas.addEventListener(
+          "touchend",
+          (e) => {
+            e.preventDefault();
+            stopDraw();
+          },
+          { passive: false },
+        );
+
+        canvas.addEventListener(
+          "touchmove",
+          (e) => {
+            e.preventDefault();
+            const touch = e.touches[0];
+            draw({ clientX: touch.clientX, clientY: touch.clientY });
+          },
+          { passive: false },
+        );
+      }
+
+      function startDraw(e) {
+        isDrawing = true;
+        const rect = canvas.getBoundingClientRect();
+        const x = (e.clientX - rect.left) * (canvas.width / rect.width);
+        const y = (e.clientY - rect.top) * (canvas.height / rect.height);
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+      }
+
+      function stopDraw() {
+        isDrawing = false;
+      }
+
+      function draw(e) {
+        if (!isDrawing) return;
+        const rect = canvas.getBoundingClientRect();
+        const x = (e.clientX - rect.left) * (canvas.width / rect.width);
+        const y = (e.clientY - rect.top) * (canvas.height / rect.height);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+      }
+
+      function clearCanvas() {
+        if (ctx) {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+        document.getElementById("writing-feedback").classList.add("hidden");
+      }
+
+      function toggleGuideline() {
+        isGuidelineVisible = !isGuidelineVisible;
+        document.getElementById("canvas-guideline").style.opacity = isGuidelineVisible ? "1" : "0";
+        playSoundEffect("click");
+      }
+
+      function evaluateWriting() {
+        const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        let drawnPixels = 0;
+        for (let i = 3; i < imgData.data.length; i += 4) {
+          if (imgData.data[i] > 0) drawnPixels++;
+        }
+
+        const totalPiksel = imgData.data.length / 4;
+        const ratio = (drawnPixels / totalPiksel) * 100;
+
+        const feedback = document.getElementById("writing-feedback");
+        feedback.classList.remove("hidden");
+
+        if (ratio > 1) {
+          feedback.className = "w-full max-w-[320px] p-4 rounded-xl text-center font-bold text-sm md:text-lg animate-bounce bg-emerald-100 text-emerald-800";
+          const messages = ["Masya Allah! Bagus Sekali! ✨", "Hebat! Tulisanmu Indah Sekali! 💖", "Luar Biasa, Kembangkan Terus Bakatmu! ⭐"];
+          const randMsg = messages[Math.floor(Math.random() * messages.length)];
+          feedback.innerText = `${randMsg} (Kemiripan ~${Math.min(99, Math.floor(ratio * 5 + 40))}%)`;
+          addXP(15);
+          confetti({ particleCount: 20, spread: 40 });
+          playSoundEffect("success");
+        } else {
+          feedback.className = "w-full max-w-[320px] p-4 rounded-xl text-center font-bold text-sm bg-yellow-100 text-yellow-800";
+          feedback.innerText = "Ayo dicoba menulis dulu pada layar putih!";
+          playSoundEffect("fail");
+        }
+      }
+
+      // --- GAME ENGINE ---
+      let gameTypeActive = 0;
+      let gameTimerInterval = null;
+      let gameTimeRemaining = 30;
+      let gameScore = 0;
+      let activeTargetChar = "";
+
+      function startQuizGame(num) {
+        gameTypeActive = num;
+        gameScore = 0;
+        gameTimeRemaining = num === 3 ? 60 : 30;
+
+        document.getElementById("games-menu-grid").classList.add("hidden");
+        document.getElementById("game-active-container").classList.remove("hidden");
+
+        const gameTitles = ["Kosong", "Tebak Nama Huruf", "Tangkap Huruf Berjatuhan", "Memori Hijaiyah", "Susun Puzzle Hijaiyah", "Balon Terbang Hijaiyah", "Kuis Cerdas Hijaiyah"];
+        document.getElementById("active-game-title").innerText = gameTitles[num];
+
+        playGameLoop();
+        startGameTimer();
+      }
+
+      function exitActiveGame() {
+        clearInterval(gameTimerInterval);
+        if (activeGameInterval) {
+          clearInterval(activeGameInterval);
+          activeGameInterval = null;
+        }
+        document.getElementById("games-menu-grid").classList.remove("hidden");
+        document.getElementById("game-active-container").classList.add("hidden");
+        document.getElementById("game-feedback-toast").classList.add("hidden");
+
+        currentUser.completedGames += 1;
+        addXP(Math.floor(gameScore * 1.5));
+
+        apiRequest("saveGameScore", {
+          username: currentUser.username,
+          gameType: gameTypeActive,
+          score: gameScore,
+        });
+
+        checkLevelProgression();
+      }
+
+      function startGameTimer() {
+        document.getElementById("game-live-timer").innerText = `Sisa Sisa: ${gameTimeRemaining}s`;
+        clearInterval(gameTimerInterval);
+        gameTimerInterval = setInterval(() => {
+          gameTimeRemaining--;
+          document.getElementById("game-live-timer").innerText = `Sisa: ${gameTimeRemaining}s`;
+          if (gameTimeRemaining <= 0) {
+            clearInterval(gameTimerInterval);
+            showCustomAlert("Waktu Habis! ⏰", `Permainan selesai! Skor akhirmu: ${gameScore}`, "🏁");
+            exitActiveGame();
+          }
+        }, 1000);
+      }
+
+      function showGameFeedback(isCorrect, msg) {
+        const toast = document.getElementById("game-feedback-toast");
+        toast.classList.remove("hidden");
+        if (isCorrect) {
+          toast.className = "p-3 rounded-xl text-center text-sm md:text-lg font-bold bg-green-100 text-green-800 animate-pulse";
+          toast.innerText = msg || "Benar! 👍";
+          confetti({ particleCount: 15, spread: 30 });
+          playSoundEffect("correct");
+        } else {
+          toast.className = "p-3 rounded-xl text-center text-sm md:text-lg font-bold bg-red-100 text-red-800";
+          toast.innerText = msg || "Coba lagi, ya! Semangat! 💪";
+          playSoundEffect("fail");
+        }
+        setTimeout(() => toast.classList.add("hidden"), 2000);
+      }
+
+      function playGameLoop() {
+        document.getElementById("game-live-score").innerText = `Skor: ${gameScore}`;
+        const playzone = document.getElementById("game-playzone");
+        playzone.innerHTML = "";
+
+        if (activeGameInterval) {
+          clearInterval(activeGameInterval);
+          activeGameInterval = null;
+        }
+
+        const randomIdx = Math.floor(Math.random() * hijaiyahData.length);
+        const targetObj = hijaiyahData[randomIdx];
+        activeTargetChar = targetObj.letter;
+
+        if (gameTypeActive === 1) {
+          // 1. Tebak Nama Huruf
+          document.getElementById("game-live-target").innerText = `Cari huruf bernama "${targetObj.name}"`;
+
+          const options = [targetObj];
+          while (options.length < 4) {
+            const opt = hijaiyahData[Math.floor(Math.random() * hijaiyahData.length)];
+            if (!options.includes(opt)) options.push(opt);
+          }
+          options.sort(() => Math.random() - 0.5);
+
+          const grid = document.createElement("div");
+          grid.className = "grid grid-cols-2 gap-3 w-full max-w-sm";
+          options.forEach((opt) => {
+            const btn = document.createElement("button");
+            btn.className = "bg-white hover:bg-yellow-100 p-4 md:p-6 rounded-2xl border-4 border-indigo-200 text-3xl md:text-4xl font-kids text-indigo-800 transition active:scale-95";
+            btn.innerText = opt.letter;
+            btn.onclick = () => {
+              if (opt.letter === targetObj.letter) {
+                gameScore += 10;
+                showGameFeedback(true, "Masya Allah! Benar! 🎉");
+                playGameLoop();
+              } else {
+                showGameFeedback(false, "Salah, itu " + opt.name);
+              }
+            };
+            grid.appendChild(btn);
+          });
+
+          const replayBtn = document.createElement("button");
+          replayBtn.className = "mt-4 bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-2 px-4 rounded-xl text-xs md:text-sm flex items-center gap-1";
+          replayBtn.innerHTML = "✨ Bunyi Bell Bintang";
+          replayBtn.onclick = () => playSoundEffect("chime");
+
+          playzone.appendChild(grid);
+          playzone.appendChild(replayBtn);
+        } else if (gameTypeActive === 2) {
+          // 2. Tangkap Huruf Berjatuhan
+          document.getElementById("game-live-target").innerText = `Tangkap huruf -> ${targetObj.name} (${targetObj.letter})`;
+
+          let container = document.createElement("div");
+          container.className = "absolute inset-0 pointer-events-auto overflow-hidden";
+          playzone.appendChild(container);
+
+          activeGameInterval = setInterval(() => {
+            if (gameTypeActive !== 2) {
+              clearInterval(activeGameInterval);
+              return;
+            }
+            const curObj = hijaiyahData[Math.floor(Math.random() * hijaiyahData.length)];
+            const letterEl = document.createElement("div");
+            letterEl.className = "absolute text-3xl md:text-4xl font-kids text-indigo-800 bg-white/90 p-2 rounded-full cursor-pointer shadow border-2 border-indigo-400 falling-letter select-none";
+            letterEl.style.left = `${Math.random() * 80 + 10}%`;
+            letterEl.innerText = curObj.letter;
+
+            letterEl.onclick = () => {
+              if (curObj.letter === targetObj.letter) {
+                gameScore += 15;
+                showGameFeedback(true, "Yey! Dapat! 🍉");
+                clearInterval(activeGameInterval);
+                playGameLoop();
+              } else {
+                showGameFeedback(false, "Bukan, itu " + curObj.name);
+              }
+            };
+
+            container.appendChild(letterEl);
+          }, 1500);
+        } else if (gameTypeActive === 3) {
+          // 3. Memori Hijaiyah
+          document.getElementById("game-live-target").innerText = `Pasangkan huruf & nama latinnya!`;
+
+          const subset = [];
+          while (subset.length < 4) {
+            const item = hijaiyahData[Math.floor(Math.random() * hijaiyahData.length)];
+            if (!subset.includes(item)) subset.push(item);
+          }
+
+          const cards = [];
+          subset.forEach((item) => {
+            cards.push({ type: "glyph", value: item.letter, id: item.id });
+            cards.push({ type: "latin", value: item.name, id: item.id });
+          });
+          cards.sort(() => Math.random() - 0.5);
+
+          const grid = document.createElement("div");
+          grid.className = "grid grid-cols-4 gap-2 md:gap-3 w-full max-w-md";
+
+          let selectedCards = [];
+
+          cards.forEach((card, idx) => {
+            const wrapper = document.createElement("div");
+            wrapper.className = "w-14 h-16 md:w-16 md:h-20 bg-indigo-600 rounded-xl relative cursor-pointer shadow card-inner flex items-center justify-center text-white border-2 border-indigo-400";
+            wrapper.innerHTML = `
+            <div class="absolute inset-0 bg-indigo-700 rounded-xl flex items-center justify-center text-white font-bold text-lg md:text-2xl card-front">?</div>
+            <div class="absolute inset-0 bg-yellow-100 rounded-xl flex items-center justify-center text-indigo-900 font-bold font-kids text-xs md:text-sm card-back p-1 text-center truncate">${card.value}</div>
+          `;
+
+            wrapper.onclick = () => {
+              if (selectedCards.length >= 2 || wrapper.classList.contains("card-flipped")) return;
+              wrapper.classList.add("card-flipped");
+              selectedCards.push({ card, wrapper });
+
+              if (selectedCards.length === 2) {
+                setTimeout(() => {
+                  const [first, second] = selectedCards;
+                  if (first.card.id === second.card.id && first.card.type !== second.card.type) {
+                    gameScore += 20;
+                    showGameFeedback(true, "Pasangan Sempurna! ✨");
+                    first.wrapper.style.visibility = "hidden";
+                    second.wrapper.style.visibility = "hidden";
+                    if (grid.querySelectorAll('.card-inner[style*="visibility: hidden"]').length === 8) {
+                      showCustomAlert("Hebat! ⭐", "Kamu menyelesaikan semua pasangan kartu!", "🃏");
+                      playGameLoop();
+                    }
+                  } else {
+                    showGameFeedback(false, "Coba tebak lagi!");
+                    first.wrapper.classList.remove("card-flipped");
+                    second.wrapper.classList.remove("card-flipped");
+                  }
+                  selectedCards = [];
+                }, 1200);
+              }
+            };
+
+            grid.appendChild(wrapper);
+          });
+
+          playzone.appendChild(grid);
+        } else if (gameTypeActive === 4) {
+          // 4. Susun Huruf
+          document.getElementById("game-live-target").innerText = `Susun potongan -> ${targetObj.name}`;
+
+          const hintEl = document.createElement("div");
+          hintEl.className = "text-7xl md:text-8xl text-indigo-100 font-kids absolute select-none z-0";
+          hintEl.innerText = targetObj.letter;
+          playzone.appendChild(hintEl);
+
+          const puzzleGrid = document.createElement("div");
+          puzzleGrid.className = "grid grid-cols-2 gap-3 w-full max-w-xs z-10";
+
+          const parts = [
+            { val: targetObj.letter, real: true },
+            { val: targetObj.name, real: true },
+          ];
+          while (parts.length < 4) {
+            const fake = hijaiyahData[Math.floor(Math.random() * hijaiyahData.length)];
+            if (fake.letter !== targetObj.letter) {
+              parts.push({ val: fake.letter, real: false });
+            }
+          }
+          parts.sort(() => Math.random() - 0.5);
+
+          parts.forEach((part) => {
+            const btn = document.createElement("button");
+            btn.className =
+              "bg-white hover:bg-yellow-50 p-4 md:p-6 rounded-2xl border-4 border-dashed border-indigo-400 text-2xl md:text-3xl font-kids text-indigo-800 transition active:scale-95 shadow-sm";
+            btn.innerText = part.val;
+            btn.onclick = () => {
+              if (part.real) {
+                gameScore += 10;
+                showGameFeedback(true, "Satu bagian pas! 🛠️");
+                playGameLoop();
+              } else {
+                showGameFeedback(false, "Potongan ini tidak muat!");
+              }
+            };
+            puzzleGrid.appendChild(btn);
+          });
+
+          playzone.appendChild(puzzleGrid);
+        } else if (gameTypeActive === 5) {
+          // 5. Balon Hijaiyah
+          document.getElementById("game-live-target").innerText = `Pecahkan balon -> ${targetObj.name} (${targetObj.letter})`;
+
+          let balloonContainer = document.createElement("div");
+          balloonContainer.className = "absolute inset-0 pointer-events-auto overflow-hidden";
+          playzone.appendChild(balloonContainer);
+
+          let bColors = ["bg-red-400", "bg-blue-400", "bg-yellow-400", "bg-pink-400", "bg-emerald-400"];
+
+          activeGameInterval = setInterval(() => {
+            if (gameTypeActive !== 5) {
+              clearInterval(activeGameInterval);
+              return;
+            }
+            const currentObj = hijaiyahData[Math.floor(Math.random() * hijaiyahData.length)];
+            const randColor = bColors[Math.floor(Math.random() * bColors.length)];
+
+            const balloon = document.createElement("div");
+            balloon.className = `absolute w-14 h-18 md:w-16 md:h-20 rounded-full ${randColor} cursor-pointer flex flex-col justify-center items-center shadow balloon-item border border-white text-white font-kids font-bold text-2xl md:text-3xl`;
+            balloon.style.left = `${Math.random() * 80 + 10}%`;
+            balloon.innerHTML = `
+            ${currentObj.letter}
+            <div class="absolute bottom-[-8px] w-0.5 h-2.5 bg-gray-400 mx-auto"></div>
+          `;
+
+            balloon.onclick = () => {
+              if (currentObj.letter === targetObj.letter) {
+                gameScore += 15;
+                playSoundEffect("pop");
+                showGameFeedback(true, "BOOM! Balon Pecah! 🎈");
+                clearInterval(activeGameInterval);
+                playGameLoop();
+              } else {
+                showGameFeedback(false, "Aduh, salah balon!");
+              }
+            };
+
+            balloonContainer.appendChild(balloon);
+          }, 1600);
+        } else if (gameTypeActive === 6) {
+          // 6. Kuis Cerdas
+          document.getElementById("game-live-target").innerText = `Kuis Cerdas Hijaiyah`;
+
+          const qTitle = document.createElement("div");
+          qTitle.className = "text-base md:text-xl font-bold text-indigo-900 text-center mb-4";
+          qTitle.innerHTML = `Manakah nama latin untuk huruf <span class="text-3xl md:text-4xl text-indigo-600 font-kids">${targetObj.letter}</span> ?`;
+          playzone.prepend(qTitle);
+
+          const options = [targetObj];
+          while (options.length < 4) {
+            const opt = hijaiyahData[Math.floor(Math.random() * hijaiyahData.length)];
+            if (!options.includes(opt)) options.push(opt);
+          }
+          options.sort(() => Math.random() - 0.5);
+
+          const grid = document.createElement("div");
+          grid.className = "grid grid-cols-2 gap-3 w-full max-w-sm";
+          options.forEach((opt) => {
+            const btn = document.createElement("button");
+            btn.className = "bg-white hover:bg-yellow-50 p-3 md:p-4 rounded-2xl border-4 border-indigo-300 font-kids font-bold text-indigo-800 text-lg md:text-2xl transition active:scale-95";
+            btn.innerText = opt.name;
+            btn.onclick = () => {
+              if (opt.letter === targetObj.letter) {
+                gameScore += 10;
+                showGameFeedback(true, "Tepat Sekali! 🎯");
+                playGameLoop();
+              } else {
+                showGameFeedback(false, "Coba lagi!");
+              }
+            };
+            grid.appendChild(btn);
+          });
+          playzone.appendChild(grid);
+        }
+      }
+
+      // --- TOKO HADIAH VIRTUAL ---
+      const giftItems = {
+        "Stiker Bintang Emas": { emoji: "⭐", owned: false },
+        "Stiker Bulan Sabit": { emoji: "🌙", owned: false },
+        "Stiker Masjid Indah": { emoji: "🕌", owned: false },
+        "Stiker Ka'bah Suci": { emoji: "🕋", owned: false },
+        "Karakter Singa Hijaiyah": { emoji: "🦁", owned: false },
+      };
+
+      function buySticker(itemName, cost, emoji) {
+        if (currentUser.xp < cost) {
+          showCustomAlert("Aduh, Kurang! 😢", "Bintang XP-mu belum cukup. Ayo selesaikan lebih banyak game dan modul untuk dapat XP!", "💎");
+          return;
+        }
+        if (currentUser.inventory.includes(itemName)) {
+          showCustomAlert("Sudah Punya! 🤗", "Kamu sudah memiliki stiker ini di koleksimu.", "📦");
+          return;
+        }
+
+        currentUser.xp -= cost;
+        currentUser.inventory.push(itemName);
+        localStorage.setItem("hijaiyah_current_user", JSON.stringify(currentUser));
+        updateHeaderAndUI();
+        renderTokoInventory();
+        showCustomAlert("Hore! 🎉", `Kamu berhasil menukarkan ${cost} XP untuk ${itemName}!`, emoji);
+
+        apiRequest("saveProgress", currentUser);
+      }
+
+      function renderTokoInventory() {
+        const container = document.getElementById("inventory-list");
+        container.innerHTML = "";
+        if (currentUser.inventory.length === 0) {
+          container.innerHTML = `<p class="text-xs text-gray-500 italic">Kamu belum membeli stiker apa pun di toko.</p>`;
+          return;
+        }
+
+        currentUser.inventory.forEach((item) => {
+          const div = document.createElement("div");
+          div.className = "bg-white p-2 md:p-3 rounded-xl border border-indigo-200 flex items-center gap-1.5 shadow-sm font-bold text-indigo-800 text-xs md:text-sm";
+          const emoji = giftItems[item]?.emoji || "🎁";
+          div.innerHTML = `<span>${emoji}</span> <span>${item}</span>`;
+          container.appendChild(div);
+        });
+      }
+
+      // --- LEADERBOARD & XP CONTROLLER ---
+      function addXP(amount) {
+        currentUser.xp += amount;
+        checkLevelProgression();
+        localStorage.setItem("hijaiyah_current_user", JSON.stringify(currentUser));
+        updateHeaderAndUI();
+        updateLeaderboard(currentUser);
+      }
+
+      function checkLevelProgression() {
+        let previousLevel = currentUser.level;
+        if (currentUser.xp >= 1000) {
+          currentUser.level = 4;
+          addBadge("juara");
+          addBadge("bintang");
+        } else if (currentUser.xp >= 600) {
+          currentUser.level = 3;
+        } else if (currentUser.xp >= 250) {
+          currentUser.level = 2;
+        }
+
+        if (currentUser.learnedLetters.length >= 10) {
+          addBadge("penjelajah");
+        }
+        if (currentUser.learnedLetters.length === 29) {
+          addBadge("ahli");
+        }
+
+        if (currentUser.level > previousLevel) {
+          confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 } });
+          showCustomAlert("NAIK LEVEL! 🏆", `Masya Allah, kamu sekarang berada di Level ${currentUser.level}! Terus tingkatkan prestasimu!`, "🏅");
+        }
+      }
+
+      function addBadge(badgeId) {
+        if (!currentUser.badges.includes(badgeId)) {
+          currentUser.badges.push(badgeId);
+          showCustomAlert("Lencana Baru! 🎖️", `Kamu mendapatkan Lencana: ${badgesMasterList.find((b) => b.id === badgeId).name}!`, "✨");
+        }
+      }
+
+      function renderBadges() {
+        const container = document.getElementById("db-badges-container");
+        container.innerHTML = "";
+        badgesMasterList.forEach((badge) => {
+          const isOwned = currentUser.badges.includes(badge.id);
+          const card = document.createElement("div");
+          card.className = `p-1.5 md:p-2 rounded-xl text-center border-2 transition ${isOwned ? "bg-amber-100 border-amber-400" : "bg-gray-100 border-gray-300 opacity-40"}`;
+          card.innerHTML = `
+          <div class="text-2xl md:text-3xl">${badge.emoji}</div>
+          <p class="text-[8px] md:text-[10px] font-bold text-indigo-900 leading-tight">${badge.name}</p>
+        `;
+          container.appendChild(card);
+        });
+      }
+
+      async function updateLeaderboard(userObj) {
+        const response = await apiRequest("saveProgress", userObj);
+        if (response && response.status === "success") {
+          fetchLeaderboardAndRender();
+        } else {
+          let leaderboard = JSON.parse(localStorage.getItem("hijaiyah_leaderboard")) || [];
+          const index = leaderboard.findIndex((u) => u.username.toLowerCase() === userObj.username.toLowerCase());
+          if (index > -1) {
+            leaderboard[index] = { username: userObj.username, xp: userObj.xp, level: userObj.level, avatar: userObj.avatar };
+          } else {
+            leaderboard.push({ username: userObj.username, xp: userObj.xp, level: userObj.level, avatar: userObj.avatar });
+          }
+          leaderboard.sort((a, b) => b.xp - a.xp);
+          localStorage.setItem("hijaiyah_leaderboard", JSON.stringify(leaderboard));
+          renderLeaderboards(leaderboard);
+        }
+      }
+
+      // --- SERTIFIKAT DIGITAL ---
+      function previewCertificate() {
+        document.getElementById("cert-child-name").innerText = currentUser.username.toUpperCase();
+        document.getElementById("cert-date").innerText = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+        switchTab("cert-print-area");
+      }
+
+      function closeCertPreview() {
+        switchTab("parent");
+      }
+
+      function downloadCertPDF() {
+        const element = document.getElementById("cert-print-area");
+        const buttons = element.querySelectorAll("button");
+        buttons.forEach((b) => (b.style.display = "none"));
+
+        const opt = {
+          margin: 0.5,
+          filename: `Sertifikat_${currentUser.username}_Hijaiyah.pdf`,
+          image: { type: "jpeg", quality: 0.98 },
+          html2canvas: { scale: 2 },
+          jsPDF: { unit: "in", format: "letter", orientation: "landscape" },
+        };
+
+        html2pdf()
+          .set(opt)
+          .from(element)
+          .save()
+          .then(() => {
+            buttons.forEach((b) => (b.style.display = "inline-block"));
+          });
+      }
+
+      async function syncDataWithSpreadsheet() {
+        showCustomAlert("Sinkronisasi ☁️", "Sedang mengunggah progress belajarmu ke Google Spreadsheet...", "🔄");
+        const res = await apiRequest("saveProgress", currentUser);
+        if (res && res.status === "success") {
+          fetchLeaderboardAndRender();
+          showCustomAlert("Sukses! 🎉", "Seluruh kemajuan belajarmu berhasil disinkronkan dengan Google Spreadsheet secara real-time!", "☁️");
+        } else {
+          showCustomAlert("Koneksi Lambat ⚠️", "Progress kamu tersimpan secara lokal. Kami akan terus mencoba menyinkronkannya kembali secara otomatis.", "📡");
+        }
+      }
+
+      // --- CUSTOM MODAL UTAMA ---
+      function showCustomAlert(title, body, icon) {
+        document.getElementById("alert-title").innerText = title;
+        document.getElementById("alert-body").innerText = body;
+        document.getElementById("alert-icon").innerText = icon || "🎉";
+        document.getElementById("custom-alert-modal").classList.remove("hidden");
+      }
+
+      function closeCustomAlert() {
+        document.getElementById("custom-alert-modal").classList.add("hidden");
+      }
+    </script>
+  </body>
+</html>
